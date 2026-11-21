@@ -198,7 +198,7 @@ The store, takeover, and model declarations: [docs/dispatch.md](docs/dispatch.md
 | `/cooper-blast-radius` | What a change breaks outside its diff, proven by running code. |
 | `/cooper-adversarial-review` | Adversaries on two model families try to break a change; only run-proven findings survive. |
 | `/cooper-no-comments` | Comment Sicko strips the diff's comments; the code they excused gets fixed. |
-| `/cooper-verify` | Writes a repo's own `cooper-verify-<app>` skill so Cooper can drive the real app. |
+| `/cooper-verify` | Writes a repo's own `verify` skill so Cooper can drive the real app. |
 | `/cooper-sharpen <prompt>` | Rewrites a prompt to ask for a deeper task, not a bigger one. |
 | `/cooper-models` | Reviews and upgrades the model declared at each launch step. |
 | `/cooper-improve` | Cooper learns from a session that went sideways and fixes his own skills. |

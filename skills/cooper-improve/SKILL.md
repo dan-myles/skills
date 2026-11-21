@@ -31,7 +31,7 @@ Each lesson goes to exactly one place.
 
 - **A cooper- skill** when it holds in any repo: how Cooper sorts work, builds, checks, reviews, or writes.
 - **The repo's AGENTS.md** (the nearest nested one) when it's about one codebase: a command, a boundary, a trap. Repo facts never go into a cooper- skill.
-- **The repo's verify skill** (`.claude/skills/cooper-verify-<app>/`) when it's about launching or driving that app: a handle, a readiness signal, a gotcha. Route a big drift to `/cooper-verify maintain` instead.
+- **The repo's verify skill** (`.agents/skills/verify/`) when it's about launching or driving that app: a handle, a readiness signal, a gotcha. Route a big drift to `/cooper-verify maintain` instead.
 - **A mechanism** when a type, lint, test, or script could enforce it, per `../cooper-principle-encode-lessons-in-structure/SKILL.md`. Pick the strongest that fits: a state that can't compile, then a lint or banned API that fails CI, then a shared helper, then a runtime check. Prose is for what only judgment can catch. A mechanism inside a repo goes to Correct.
 - **Nowhere** when it happened once.
 

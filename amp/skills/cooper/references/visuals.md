@@ -102,7 +102,7 @@ Draw one at each of these points:
 
 Whenever a step checks behavior on the real app (Feature's check, Bug's rerun of the reproduction, Refactor's proof nothing changed), show the proof instead of describing it:
 
-- **Before and after:** screenshots of each touched screen and state, captured through the repo's `cooper-verify-*` skill when it has one, or the harness's browser tools.
+- **Before and after:** screenshots of each touched screen and state, captured through the repo's `verify` skill when it has one, or the harness's browser tools.
 - **Each step of the user's path** as a sequence of screenshots, captioned with the action taken, when the change is a flow rather than one screen.
 - **For a CLI or API:** the command and its output, before and after.
 - **A caption per image:** what it proves, and the entry point used.

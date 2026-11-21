@@ -47,7 +47,7 @@ Helpers sit in folders next to this one, at `{baseDir}/../<helper>/SKILL.md`. Th
 
 Each launching step states its model and effort directly. Start it with `cooper_subagent` per [launch mechanics](references/delegation.md). An explicit user instruction may override a job's selection; record its scope and source.
 
-When a step drives the app, use the repo's verify skill if it has one: `cooper-verify-*` under `.agents/skills/` or `.claude/skills/`. Follow its launch, doctor, and cleanup, and its feature map's recipe for every entry point the change touches. If the repo has none, drive the app with the harness's tools and offer once in the reply to create one with `cooper-verify`. If a recipe turns out wrong, finish the check another way and note the drift in the reply, with a pointer to `cooper-verify`'s maintain playbook.
+When a step drives the app, use the repo's verify skill if it has one: `verify` or `verify-*` (older repos: `cooper-verify-*`) under `.agents/skills/` or `.claude/skills/`. Follow its launch, doctor, and cleanup, and its feature map's recipe for every entry point the change touches. If the repo has none, drive the app with the harness's tools and offer once in the reply to create one with `cooper-verify`. If a recipe turns out wrong, finish the check another way and note the drift in the reply, with a pointer to `cooper-verify`'s maintain playbook.
 
 Credentials come from the project's Amp secrets, which reach the orb as environment variables. When one is missing, stop and ask the user to add it to the project's secrets, naming the variable. Never ask for a secret in the thread, and never print one.
 

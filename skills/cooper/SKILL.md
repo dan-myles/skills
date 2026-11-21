@@ -43,7 +43,7 @@ Helpers sit in folders next to this one, at `../<helper>/SKILL.md`. They're manu
 
 Each launching step states its model, options and provider family directly. Follow [launch mechanics](references/delegation.md). `/cooper-models` reviews and upgrades those source declarations; it is not a runtime dependency. Existing home/repo model YAML files are no longer read or modified. An explicit user instruction may override a job's selection; record its scope and source.
 
-When a step drives the app, use the repo's verify skill if it has one: `cooper-verify-*` under `.claude/skills/` or `.agents/skills/`. Follow its launch, doctor, and cleanup, and its feature map's recipe for every entry point the change touches. If the repo has none, drive the app with the harness's tools and offer `/cooper-verify` once in the reply. If a recipe turns out wrong, finish the check another way and note the drift in the reply, with a pointer to `/cooper-verify maintain`.
+When a step drives the app, use the repo's verify skill if it has one: `verify` or `verify-*` (older repos: `cooper-verify-*`) under `.claude/skills/` or `.agents/skills/`. Follow its launch, doctor, and cleanup, and its feature map's recipe for every entry point the change touches. If the repo has none, drive the app with the harness's tools and offer `/cooper-verify` once in the reply. If a recipe turns out wrong, finish the check another way and note the drift in the reply, with a pointer to `/cooper-verify maintain`.
 
 For password, login, API credential, or vault access, load the automatic sibling `../personal-vaultwarden/SKILL.md`. It handles discovery and private credential transfer without expanding the task.
 

@@ -13,7 +13,7 @@ CONTEXT      files, issues, and PRs to read; upstream reports pasted in full, si
 DECIDED      the user's decisions this work must keep, word for word, each with its source; the reserved calls
              under **Decided stays decided** in cooper/SKILL.md apply on top
 ACCEPTANCE   checkable criteria, one per line
-VERIFY       exact commands or the cooper-verify-<app> recipe, plus known gotchas
+VERIFY       exact commands or the repo's verify skill recipe, plus known gotchas
 TIMEBOX      rough cap; on expiry, report what you have and stop
 RULES        <headless or attended, below>
 REPORT       end with the full report; also write <report path> when reachable from this worker
