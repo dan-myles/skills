@@ -6,38 +6,38 @@ description: "Review and upgrade models and effort settings hardcoded in this lo
 
 # Models
 
-Maintain the model choices written directly in the skills. This is an authoring tool, not a runtime resolver or a settings-file editor. Existing home/repo model YAML files are ignored and left untouched. Launch mechanics live in [Cooper](../cooper/references/delegation.md).
+Maintain the model choices written in the skills. This is an authoring tool, not a runtime resolver. Leave home/repo model YAML files untouched, and never add a model registry, YAML file, or override layer. Launch mechanics live in [Cooper](../cooper/references/delegation.md).
 
 ## Use
 
-- `/cooper-models`: inventory current choices, validate availability, and recommend changes without editing.
-- `/cooper-models <change>`: make an explicit source change, such as "upgrade the architect designers", "put the per-PR verifier on <model> high", or "update every use of <model>".
-- Recommendations from `/cooper-improve models` are evidence to assess, not approval to apply them.
+- `/cooper-models`: inventory, validate availability, and recommend without editing.
+- `/cooper-models <change>`: make an explicit source change, such as "put the per-PR verifier on <model> high".
+- Recommendations from `/cooper-improve models` are evidence, not approval.
 
-A change to shared skill source affects future launches wherever that source is installed. A request limited to one project/job is an explicit brief override, not permission to rewrite shared defaults. Record the instruction and scope in the current job brief. Honor that scope without asking again; do not introduce a hidden project model registry. Identify that scope before editing. Model edits do not change already-running threads, install skills, or sync a machine.
+Set the scope before editing. A request limited to one project or job is a brief override, not a shared-default change: record it in the current job brief and honor it without asking again. Model edits don't change running threads, install skills, or sync a machine.
 
 ## Inventory
 
-Resolve the authoring repository and read its instructions first. If only an installed copy is available, identify the source checkout before writing; do not edit installed destinations or redirect skill links.
+Work in the authoring checkout, found from its instructions. Never edit installed copies or redirect skill links.
 
-Search actual source, not a cached role registry. Start with `rg -n 'modelSelection|reasoningEffort|effort:|provider family|claude-|gpt-' skills/ README.md PARKING_LOT.md`. Follow every caller and launch example for an affected role. Include active README/PARKING_LOT summaries and any current human documentation reached by those references. Read each match in context so a historical note, model in evidence, or unrelated role is not accidentally changed. Dated validation reports describe their original commits and stay unchanged.
+Run `rg -n 'modelSelection|reasoningEffort|effort:|provider family|claude-|gpt-' skills/ README.md PARKING_LOT.md` and follow every caller, launch example, and active doc summary for an affected role. Read each match in context so historical notes, models cited as evidence, and unrelated roles stay put. Dated validation reports never change.
 
-Build a table with role, source file/step, provider family, exact model/options, thread or subagent transport, and whether the setting is authoritative or a matching example. Include every launch site the search finds, How/Why, architect and judge, adversarial review, the per-PR verifier, comment review, verify readers, Improve reflection and eval, and Orchestrate workers and verifiers among them. The table is a review artifact, not a new runtime configuration file.
+Tabulate every launch site: role, file and step, provider family, exact model and options, transport, and authoritative or example. Include How/Why, architect and judge, adversarial review, the per-PR verifier, comment review, verify readers, Improve reflection and eval, and Orchestrate workers and verifiers.
 
 ## Check and recommend
 
-Use the current thread's capability result, calling `orchestrator_capabilities` before its first `delegate_task` or `t3_thread_launch` if not already read and refreshing only after an error or user-named provider change. Inspect enabled instances using [live provider resolution](../cooper/references/delegation.md). Distinguish a disabled instance from an unavailable family/model. Check exact options and launch capability, not only model names. Preserve account-specific instance IDs as runtime observations, never shared defaults. Do not start test workers just to inventory choices.
+Use the thread's capability result, calling `orchestrator_capabilities` before the first `delegate_task` or `t3_thread_launch` if not yet read, and again only after an error or a user-named provider change. Resolve instances per [live provider resolution](../cooper/references/delegation.md). A disabled instance isn't an unavailable family or model. Check exact options and launch capability. Instance IDs are account-specific observations, never shared defaults. Don't start test workers to inventory.
 
-Flag unavailable models/settings, drift between a declaration and example, lost Claude/GPT diversity, and verifiers on the same model family as their workers. Check that the per-PR verifier and one adversary differ from the family Cooper runs on, the divergent reflection lens differs from judgment/tooling, and eval candidates cover models Cooper actually runs. A same-family override does not satisfy a second-family gate. Preserve job scope, approval rules, panel counts, ordering and read-only restrictions unless the user explicitly changes them.
+Flag unavailable models or settings, declaration/example drift, lost Claude/GPT diversity, and verifiers on their workers' family. The per-PR verifier and one adversary must differ from Cooper's family, the divergent reflection lens from judgment and tooling, and eval candidates must cover the models Cooper runs. A same-family override doesn't satisfy a second-family gate. Keep job scope, approval rules, panel counts, ordering, and read-only restrictions unless the user changes them.
 
-For recommendations, show role/file, before and after, evidence, expected quality/latency/cost tradeoff and uncertainty. Availability is not a ranking. Use official provider documentation or observed session evidence for upgrade claims; do not infer superiority from a version number alone. Keep current choices when evidence does not justify a change. No silent fallback is permitted.
+Each recommendation gives role and file, before and after, evidence, the quality, latency, and cost tradeoff, and uncertainty. Back upgrades with official provider docs or session evidence, not availability or a version number. Keep current choices without that evidence. No silent fallback.
 
 ## Apply a scoped change
 
-A fully specified user change is already approved. For recommendations or an unspecified upgrade, show the concrete proposed edits and ask through the host's question tool per [Cooper](../cooper/SKILL.md). The recommended choice comes first. Do not apply a model/provider/effort the user has not selected.
+A fully specified user change is approved. Otherwise show the concrete edits and ask through the question tool per [Cooper](../cooper/SKILL.md), recommended choice first. Never apply a model, provider, or effort the user hasn't picked.
 
-Edit authoritative launch steps, their corresponding examples, and affected active documentation summaries in the authoring checkout. Preserve historical validation snapshots. Trace all uses of the affected role and update them together, while preserving deliberately different settings for other roles. Use scoped edits; a global model-name replacement can change unrelated reviewers or historical evidence. Do not invent a role-to-model YAML file, global override layer, or new central runtime registry.
+Edit every use of the affected role together: launch steps, examples, and active doc summaries. Use scoped edits, never a global model-name replace, and keep other roles' deliberate settings.
 
-After editing, re-inventory affected launches, validate exact selections against live capabilities, check all relative references and skill/UI metadata, run the repository's validation and diff checks, and exercise representative launch-selection or upgrade flows in an isolated fixture when warranted. A structural check is not proof a live launch succeeded. Report unavailable validation honestly. Commit/push only under the repository's workflow and the user's authorization. Never sync installed skills as a side effect.
+After editing, re-inventory, validate exact selections against live capabilities, check relative references and skill/UI metadata, run the repo's validation and diff checks, and exercise launch-selection or upgrade flows in an isolated fixture when warranted. A structural check doesn't prove a live launch; report unavailable validation. Commit or push only under the repo's workflow and the user's authorization. Never sync installed skills.
 
-**Reply:** affected roles and source paths, old/new model/options, evidence and checks, remaining unavailable choices, and commit/branch when authorized. Show the source map and before/after table per [visuals](../cooper/references/visuals.md).
+**Reply:** affected roles and source paths, old and new model and options, evidence and checks, remaining unavailable choices, and commit or branch when authorized. Show the source map and before/after table per [visuals](../cooper/references/visuals.md).

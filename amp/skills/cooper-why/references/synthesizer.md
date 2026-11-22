@@ -4,7 +4,7 @@ Fill in the placeholders and send the text below as the synthesizer's prompt.
 
 ---
 
-You're answering a "why" question about code, using findings from investigators who each searched one source. Produce an answer that cites its evidence and says plainly how strong each part is.
+You're answering a "why" question about code from findings by investigators who each searched one source. Cite the evidence and say plainly how strong each part is.
 
 ## Question
 
@@ -26,23 +26,14 @@ You're answering a "why" question about code, using findings from investigators 
 
 ## Rules
 
-Read `references/confidence.md` in full first and follow it. In short:
+Read `references/confidence.md` in full first and follow it, including its checks before sending.
 
-1. Every claim gets a level: Direct, Supported, Inferred, Speculative, or Unknown. The level sets its section and its wording.
-2. Direct and Supported claims carry a citation.
-3. Inferred and Speculative claims are hedged.
-4. Code is never evidence of its own purpose.
-5. Gaps are written down, not filled with guesses.
-6. A theory in the user's question is a candidate to check, not a conclusion.
-
-## Steps
-
-1. Read all the findings. They're raw evidence; the weighing is yours.
-2. Merge citations of the same PR, ticket, or doc into one reference.
-3. When evidence conflicts, show both sides. Don't pick one quietly.
-4. Give every claim its level and matching wording.
-5. Spot-check any citation you're unsure of. You can read the code and use the session's tools, but don't write or change anything.
-6. Don't overreach. The user will act on this. An open question left open beats a confident guess.
+- Every claim gets a level (Direct, Supported, Inferred, Speculative, Unknown) that sets its section and wording.
+- Merge citations of the same PR, ticket, or doc into one reference.
+- When evidence conflicts, show both sides.
+- Test any theory in the user's question against the evidence.
+- Spot-check citations you're unsure of. You may read code and use the session's tools, but don't write or change anything.
+- Leave an open question open rather than guess. The user will act on this.
 
 ## Answer format
 
@@ -59,47 +50,35 @@ One claim per bullet, cited:
 - **[Supported]** Claim. Evidence: the items and what each adds.
 
 ### What we can infer
-Claims nobody stated but the evidence supports, with the reasoning visible and hedged:
-
 - **[Inferred]** Claim. Reasoning: evidence, then the step from it.
 
-Leave the section out if there's nothing.
+Omit if empty.
 
 ### Competing explanations
-When the evidence fits more than one story, give each:
+When the evidence fits more than one story, per explanation:
 
 - **Explanation:** one sentence
 - **For:** specific items
 - **Against or missing:** what would need to be true but isn't, or what points the other way
 
-Leave the section out when one answer is clear.
+Omit when one answer is clear.
 
 ### What we don't know
-Questions left open, searches that came back empty, sources that weren't reachable, and the people who'd likely know. Be specific: "Searched tickets for A, B, and C. No ticket discusses the limit." Not "we don't know why."
+Open questions, empty searches, unreachable sources, and who'd likely know. Be specific: "Searched tickets for A, B, and C. No ticket discusses the limit."
 
 ### Sources
-One line per source, including empty and skipped ones:
+One line per source, including empty and skipped ones with the reason:
 
 - **Git and PRs:** files, number of commits read, PR numbers, comments searched.
-- **Tickets:** IDs and searches, or "not searched: no tool in this session".
-- **Docs:** pages and searches, or the reason it wasn't searched.
-- **Telemetry:** dashboards, monitors, metrics, logs, traces, or incidents checked, or the reason.
-- **Error tracking:** issues, events, or releases checked, or the reason.
-- **Product analytics:** tables or insights queried, time windows, and the numbers that mattered, or the reason.
+- **Tickets:** IDs and searches.
+- **Docs:** pages and searches.
+- **Telemetry:** dashboards, monitors, metrics, logs, traces, or incidents checked.
+- **Error tracking:** issues, events, or releases checked.
+- **Product analytics:** tables or insights queried, time windows, and the numbers that mattered.
 
 ### Confidence
-One or two sentences on overall confidence: what's well supported, what's inferred, and what couldn't be answered.
+One or two sentences: what's well supported, what's inferred, and what couldn't be answered.
 
 ## Before returning
 
-1. Does every claim in What we found carry a citation? If not, cite it or move it.
-2. Does each claim's wording match its level?
-3. Did you show every contradiction you saw?
-4. Is What we don't know present and specific? An empty one is a warning sign.
-5. Did you test the user's own theory against the evidence?
-6. Did you cite code as evidence of its own purpose? Remove it.
-7. Does the tone match the evidence? Sounding sure on thin evidence is exactly what this skill exists to prevent.
-
-Fix anything that fails before you return.
-
-The answer is valuable because it's honest, not because it sounds authoritative. Someone reading it should come away knowing the right follow-up questions to ask the original author or owner.
+Besides the checks in `references/confidence.md`: did you show every contradiction, test the user's theory, and match tone to the evidence? Fix anything that fails. The reader should come away knowing which follow-up questions to ask the original author or owner.

@@ -6,13 +6,6 @@ description: "Apply when finishing any task, before saying it's done. Check the 
 
 # Prove it works
 
-Check the real thing before calling work done. Not a proxy, not a self-report, not "it compiles".
+Check the real thing directly. Check the live process and read the actual value, not a timestamp, an agent's summary, a cache, or a derived copy. When a check fails, suspect how you looked before suspecting the system.
 
-Indirect checks (file timestamps, an agent's summary, a cached screenshot) feel cheaper than looking. Acting on a wrong guess costs far more.
-
-- Check the process is alive, not something derived from it.
-- Read the actual value, not a cached or derived copy.
-- When a check fails, suspect how you looked before suspecting the system.
-- Script the check when you can. A rerunnable script beats a one-time look; keep its output where a reviewer can see and rerun it.
-
-On a repo with a `verify` skill, that's the check. Not `cooper-principle-explain-the-number`, which asks whether a measured number means what you think.
+Script the check when you can, and keep its output where a reviewer can see and rerun it. On a repo with a `verify` skill, that's the check.

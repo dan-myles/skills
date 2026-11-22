@@ -6,28 +6,25 @@ description: "Write or maintain a repo's own verification skill, named `verify`:
 
 # Verify
 
-Every repo Cooper works in needs a scripted way to prove behavior on the surface a user touches. That proof is specific to the repo, so it lives there as its own skill, `verify`. This skill writes it and keeps it true.
+Each repo keeps its own scripted proof of behavior on the surface a user touches, as a skill named `verify`. This skill writes it and keeps it true.
 
 ## Where the verify skill lives
 
-- `.agents/skills/verify/`, committed in the repo it covers, so any agent in the repo can ask for `verify` without knowing which tool wrote it. Codex, Amp, Cursor, and most other agents read `.agents/skills/`. A repo with several apps that each launch differently gets one skill per app, `verify-<app>`, where `<app>` is the app's short name.
+- `.agents/skills/verify/`, committed in the repo. A repo with several apps that launch differently gets one `verify-<app>` per app, `<app>` being its short name.
 - `.claude/skills/verify` (or `verify-<app>`), a relative symlink to that folder, because Claude Code reads only `.claude/skills/`.
-- It has `SKILL.md` (launch, doctor, drive, evidence, cleanup, helpers) and `features/` (the feature map).
-- It's written for an agent reading it cold, mid-task, who has never seen the app. Every command is real and every handle comes from this repo.
+- It holds `SKILL.md` (launch, doctor, drive, evidence, cleanup, helpers) and `features/` (the feature map), written for an agent who has never seen the app, with real commands and this repo's handles.
 
 ## Start
 
-1. Find existing verify skills: `verify`, `verify-*`, or older `cooper-verify-*` under `.claude/skills/` or `.agents/skills/`, or any repo skill with launch and drive steps and a feature map. Maintain the existing skill in place. A name change in another repo requires the user's explicit migration scope; it is not part of ordinary maintenance. Name new skills `verify`, or `verify-<app>` in a repo with several apps.
-2. Pick the playbook.
-   - **Create.** The repo has none, or the user asks for one for another surface. `playbooks/create.md`.
-   - **Maintain.** One exists and the user asks to check it, or a Cooper run found it wrong. `playbooks/maintain.md`. With several, ask which.
-3. Put the playbook's steps on the todo list exactly as written. Steps you won't do stay on the list, marked `skip: <why>`.
+1. Find existing verify skills: `verify`, `verify-*`, or older `cooper-verify-*` under `.claude/skills/` or `.agents/skills/`, or any repo skill with launch and drive steps and a feature map. Maintain an existing one in place; renaming it needs the user's explicit migration scope.
+2. Pick the playbook. **Create** (`playbooks/create.md`) when the repo has none or the user wants one for another surface. **Maintain** (`playbooks/maintain.md`) when one exists and the user asks to check it, or a Cooper run found it wrong. With several, ask which.
+3. Put the playbook's steps on the todo list exactly as written. Steps you won't do stay, marked `skip: <why>`.
 
 ## Rules
 
-- Never edit product code here. When the app doesn't do what the map says, decide whether the map is wrong (fix it) or the app is broken (report it to the user, outside this change).
-- Drive only instances this run started. Kill what you started, by PID or session, never by process name.
+- Never edit product code here. When the app doesn't match the map, fix the map or report the broken app to the user, outside this change.
+- Drive only instances this run started. Kill them by PID or session, never by process name.
 - Evidence survives cleanup. Check it's still at its named location after teardown.
-- Subagents run on your own model and never drive the app; the main thread does all driving.
+- Subagents run on your own model and never drive the app.
 - Follow the repo's AGENTS.md for branches, commits, and PRs.
 - Show replies per `../cooper/references/visuals.md`, with short text around them. Ask per **How to ask** in `../cooper/SKILL.md`.

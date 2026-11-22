@@ -5,15 +5,9 @@ description: "Apply when ordering an addition, a refactor, or a rewrite. Remove 
 
 # Subtract before you add
 
-Remove complexity first, then build on what's left.
+- Remove dead code, redundant validators, and stale references before you build.
+- Get to the minimum before polishing. Design for how it's used today, not for imagined edge cases.
+- Add no validators, parsers, or guards beyond what the spec needs.
+- Cut redundant instructions from prompts and templates. Delete a reference with nothing new in it instead of leaving a stub.
 
-Adding to a complicated system compounds it. Removing first leaves less code, shows the real structure, and often makes the next design obvious.
-
-- Remove before you build: dead code, redundant validators, stale references.
-- Get to the minimum before polishing.
-- Design for how it's used today, not for imagined edge cases.
-- No validators, parsers, or guards beyond what the spec needs.
-- Cut redundant instructions from prompts and templates.
-- A reference with nothing new in it gets deleted, not left as a stub.
-
-Leave the design a little simpler than you found it, with the same or a smaller surface.
+Leave the design a little simpler than you found it, with the same or a smaller interface.

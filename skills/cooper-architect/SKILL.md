@@ -6,81 +6,59 @@ description: "Design a change before writing it. Two designers from different mo
 
 # Architect
 
-Sketch the shape before the code: types, signatures, module boundaries, with bodies left unimplemented. Sketch it twice, on two model families, and merge. Then build against the merged sketch, and throw it out if the build proves it wrong.
-
-Open a todo per step.
+Sketch types, signatures, and module boundaries with empty bodies, twice on two model families, then merge and build against the result. Open a todo per step.
 
 ## 1. Ground
 
-A design needs a real picture of every system it touches. Naming a file isn't grounding.
+When `cooper` called this, use its step 1 `cooper-how` and `cooper-why` findings. Alone, follow `../cooper-how/SKILL.md` over the area, plus `../cooper-why/SKILL.md` when the design moves ownership or layering. Skip only for true greenfield work.
 
-When `cooper` called this, use what `cooper-how` and `cooper-why` found in its step 1. When run alone, do it now: follow `../cooper-how/SKILL.md` over the area, and `../cooper-why/SKILL.md` too when the design changes who owns what or which layer does what. Skip this only for true greenfield work with nothing around it.
-
-Make a working folder, `/tmp/cooper-architect-<slug>/`, and write the grounding to `grounding.md` there. The designers start with none of this session, so the file has to stand alone: the problem, the constraints, the repo rules that apply, and absolute paths to the code that matters.
+Write `/tmp/cooper-architect-<slug>/grounding.md` so it stands alone: the problem, the constraints, the repo rules that apply, and absolute paths to the code that matters.
 
 ## 2. Frame
 
-1. State what each designer produces: a type sketch, a module map, and a rationale.
-2. Write a rubric of three to six criteria that say what a good design means for this task. Only the judge and you see it.
-3. Give each designer its own folder: `/tmp/cooper-architect-<slug>/a/` and `/b/`.
+Write a rubric of three to six criteria for a good design on this task, shown only to the judge. Give each designer a folder, `/tmp/cooper-architect-<slug>/a/` and `/b/`.
 
 ## 3. Sketch
 
-Two designers at the same time. Designer A uses `claude-fable-5-2` with `{effort: xhigh}` on provider family `claudeAgent`. Designer B uses `gpt-6.1-sol` with `{reasoningEffort: xhigh}` on provider family `codex`. Start them per [launch mechanics](../cooper/references/delegation.md).
+Two designers at the same time. Designer A uses `claude-fable-5-2` with `{effort: xhigh}` on provider family `claudeAgent`. Designer B uses `gpt-6.1-sol` with `{reasoningEffort: xhigh}` on provider family `codex`. Start them per [launch mechanics](../cooper/references/delegation.md) with the task, the grounding path, their folder, and `references/designer-prompt.md`. Each writes a sketch and a `rationale.md` per `references/rationale-template.md`. The two must be different whole shapes.
 
-Each gets the task, the path to `grounding.md`, its own folder, and `references/designer-prompt.md`. Each writes a sketch and a `rationale.md` shaped by `references/rationale-template.md` into its folder.
+If a designer fails, keep the other sketch and report the gap. A sketch you draft yourself doesn't replace it. Retry the declared model or get the user's explicit override before calling it done.
 
-The two must be different whole shapes, not variations on one. An unavailable model or options payload is a launch gate. If a designer starts then fails, preserve the surviving sketch and report the gap. A second sketch drafted by the parent does not complete the required two-family design pass; retry the declared selection or obtain an explicit user override before claiming completion.
+## 4. Judge and pick
 
-## 4. Screen
+Start one read-only judge using `claude-fable-5-2` with `{effort: high}` on provider family `claudeAgent`. Brief it with the task, the grounding path, the rubric, `references/design-red-flags.md`, and the two folders labeled X and Y, never by model. It returns a table of 1–5 scores per criterion for each with one line of why, the red flags in each, the base it would build on and why, and one or two things worth taking from the other.
 
-Check both sketches against `references/design-red-flags.md`. Assume the next contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Prefer the design where a change that looks right from one file is right for the whole repo.
+Meanwhile, score both yourself, one criterion at a time, and check them against the red flags. Assume the next contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. If you and the judge disagree, reread both rationales. Pick the base a future maintainer could extend most easily without breaking its rules, where a change that looks right from one file is right for the whole repo and a small public surface hides the most. On a tie, pick the smaller interface or cleaner boundary.
 
-Compare interface depth: prefer the design that hides more behind a smaller public surface.
+## 5. Merge
 
-## 5. Judge and pick
+Fold in the one or two things worth taking from the other sketch by hand, so it reads as one design. If the sketches diverged wildly, tighten step 2 and sketch again instead of averaging.
 
-Once both sketches are written, start one judge using `claude-fable-5-2` with `{effort: high}` on provider family `claudeAgent`, with `references/judge-prompt.md`. It sees the rubric and the sketches under neutral labels.
+Fill the rationale's **Synthesis decision**: the base and why, what came from the other sketch, what was rejected and why, the judge's verdict, and any dropout.
 
-While it runs, read both sketches end to end yourself and score them on the rubric one criterion at a time. Then compare with the judge. If you agree on the base, that confirms it. If you disagree, one of you is biased or the rubric was vague. Reread both rationales before deciding.
+## 6. Hand back
 
-Pick the base a future maintainer could extend most easily without breaking its rules. On a tie, pick the smaller interface or the cleaner boundary.
+Show the merged `rationale.md` and sketch per `../cooper/references/visuals.md`: a file map of the chosen shape (every file, where it lives, how they connect), its types, and both designs side by side with the judge's scores. Under `cooper`, it builds against the sketch, and a call that's the user's goes through `cooper-grill` as a **Checkpoint**. Alone, stop there.
 
-## 6. Merge
-
-Go through the other sketch once more for what's worth bringing over. It's usually one or two things. Fold each in by hand so the result still reads as one design. Don't paste.
-
-- If the two converged on the same shape, that's strong agreement. Take it as is.
-- If they diverged wildly, the framing was too loose. Tighten step 2 and sketch again rather than averaging.
-
-Fill the merged rationale's **Synthesis decision**: the base and why, what came from the other sketch, what was rejected and why, the judge's verdict, and any dropout.
-
-## 7. Hand back
-
-Return the merged `rationale.md` and the sketch, shown per `../cooper/references/visuals.md`: a file map of the chosen shape (every file, where it lives, how they connect), its types, and the two designs side by side with the judge's scores. When `cooper` called this, it shows them and builds against the sketch; a call in it that's the user's goes through `cooper-grill` as a **Checkpoint**. When run alone, show them and stop.
-
-The repo's rules decide where the rationale is kept. If they're silent, it goes in the PR body. After approval, the sketch lands as the first commit on the branch. Delete the working folder when the PR is open.
+Keep the rationale where the repo's rules say, else in the PR body. After approval, the sketch is the branch's first commit. Delete the working folder once the PR is open.
 
 ## Building against the sketch
 
-The approved sketch is the contract. Fill in the empty bodies and turn pseudocode into logic.
-
-A change from the sketch is a signal, not friction to absorb quietly. If a function needs a parameter the sketch didn't have, ask whether the sketch was wrong, a requirement was missed, or the code is reaching too far, and tell the user which.
+The approved sketch is the contract. Fill the bodies and turn pseudocode into logic. Surface every deviation. If a function needs a parameter the sketch lacked, tell the user whether the sketch was wrong, a requirement was missed, or the code reaches too far.
 
 ## Scrapping it
 
-When the build keeps fighting the sketch, throw the sketch out. Don't bolt fixes onto a wrong design. The sign is a pattern, not one case:
+When the build keeps fighting the sketch, throw it out instead of bolting on fixes. The sign is a pattern, not one case:
 
-- the same kind of workaround showing up in unrelated places
+- the same kind of workaround in unrelated places
 - several unrelated edge cases that each need a special branch
-- types that only compile with escape hatches: `any`, casts, optional fields that are always set
+- types that only compile with `any`, casts, or always-set optional fields
 - reaching for a lock when the sketch said the state wasn't shared
-- callers needing to know the abstraction's internal rules
+- callers needing the abstraction's internal rules
 - two or more separate deviations of the same shape
 
-A few edge cases don't condemn a design, and complex data isn't a complex design. When you scrap it:
+When you scrap it:
 
-1. Run `cooper-how` over what's been built.
-2. Redesign as if the new constraints had been known on day one.
-3. Remove before adding: the new sketch starts smaller than the old one.
-4. Go back to step 2. Tell the user, since the design they approved changed.
+1. Run `cooper-how` over what's built.
+2. Redesign as if the new constraints were known on day one, starting smaller than the old sketch.
+3. Go back to step 2, and tell the user the approved design changed.

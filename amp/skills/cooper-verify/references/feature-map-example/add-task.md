@@ -4,7 +4,7 @@ A user adds a task with a title and an optional due date from the browser or the
 
 ## Sub-features
 
-- `add-open`: opens the new-task form from each browser entry point.
+- `add-open`: opens the form from each browser entry point.
 - `add-save`: saves the title and due date.
 - `add-cancel`: throws away an unsaved draft.
 - `add-cli`: adds the same task from the terminal.

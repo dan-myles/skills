@@ -4,8 +4,7 @@ How to prove what a user sees in Tasks, a to-do app with a web UI and a `tasks` 
 
 ## Baseline
 
-- Start Tasks with `scripts/verify launch`. It serves `http://127.0.0.1:5310` with data in `/tmp/tasks-verify-$RUN_ID`, so parallel runs don't share state.
-- The launch seeds two tasks: `Renew passport` (open) and `Water plants` (done).
+- Start Tasks with `scripts/verify launch`. It serves `http://127.0.0.1:5310` with data in `/tmp/tasks-verify-$RUN_ID` and seeds two tasks: `Renew passport` (open) and `Water plants` (done).
 - Run `scripts/verify doctor`. It must report the URL, the data folder, and the current commit.
 - Drive only an instance this run started.
 
@@ -19,12 +18,12 @@ How to prove what a user sees in Tasks, a to-do app with a web UI and a `tasks` 
 
 ## Proof
 
-- Capture the user's action and the state it left, not just the last screen.
+- Capture the user's action and the state it left.
 - UI proof: an accessibility snapshot and a screenshot with the app visible.
 - CLI proof: the command, stdout, stderr, and exit code.
 - A change to stored data is proven from a second, read-only view.
 - Label every artifact with the feature ID and the entry point used.
-- An unreachable path is reported with the command tried and the missing precondition. Never count a skipped entry point as covered by another one.
+- Report an unreachable path with the command tried and the missing precondition. A skipped entry point is never covered by another one.
 
 ## Feature files
 

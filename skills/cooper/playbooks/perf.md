@@ -1,51 +1,49 @@
 # Perf
 
-The numbers are yours. Every change is tied to a measurement. Reading code gives you a guess, never a gain.
+The numbers are yours. Tie every change to a measurement, never to reading code. Vet every number, the baseline included, with `references/benchmark-checklist.md` before you plan from it or report it. Behavior doesn't change. A change users can see is a Feature.
 
-Two modes. Pick one, say which, and put only its steps on the todo list.
+Pick one mode, say which, and put only its steps on the todo list.
 
 - **Fix.** One slow thing to make fast enough. The default.
-- **Climb.** Push one metric toward a target over many tries: "get p95 under 200 ms", "make it 50% faster", "keep going".
-
-Vet every number, the baseline included, with `references/benchmark-checklist.md` before you plan from it or report it. Behavior doesn't change; a perf change that alters what users see is a Feature.
+- **Climb.** Push one metric toward a target over many tries ("get p95 under 200 ms", "keep going").
 
 ## Fix
 
-1. Reproduce and measure. Find a case that shows the slowness the user sees, on the surface where they see it, through the repo's verify skill when it has one. Capture a baseline with a profile or trace and vet it. Show the baseline: where the time or memory goes, as flame-style bars.
-2. Ground your guesses. Run `cooper-how` over the hot path the profile points at and map the hot spot to source. Don't claim a limit you haven't measured. Try fixes cheapest first, and stop at the first that meets the target:
+1. Reproduce on the surface where the user sees it. Capture and vet a profile or trace as the baseline. Show where the time or memory goes as flame-style bars.
+2. Map the hot path to source with `cooper-how`. Try fixes cheapest first and stop at the first that meets the target:
    1. Don't do it. Drop work whose result nothing uses.
-   2. Do it once. Stop repeating it.
+   2. Do it once.
    3. Do less of it.
    4. Do it later.
    5. Do it where nobody waits on it.
    6. Do it concurrently.
    7. Do it cheaper.
-3. Plan the fix from the profile. When it changes the schema, infrastructure, a public interface, or another call that's the user's (see **When** in `../cooper-grill/SKILL.md`), that's a **Checkpoint**: run `cooper-grill` first. When it crosses modules, run `cooper-architect` and build against its sketch. Commit the harness first when it's worth keeping.
-4. Build it yourself in attempts, measuring each with the harness command. Keep an attempt that moves the number and commit it; revert one that doesn't. One attempt at a time, measured before the next, per `sequence-verifiable-units`.
-5. Review per **Review** in the skill. It comes before the final check because its fixes change code.
-6. Verify on the final code: compare with the same harness and case, baseline against the final code, and run the repo's checks, since behavior must not change. A result that's inconclusive or on the wrong surface isn't a win; report it that way. Any code change after this, including a Babysit fix, reruns this check for what it touched before it's pushed.
-7. Ship it: run `playbooks/open-pr.md`, which opens a ready-for-review PR and babysits it. Stop when Open PR stops.
+3. Plan from the profile. A change to the schema, infrastructure, a public interface, or another call that's the user's (see **When** in `../cooper-grill/SKILL.md`) is a **Checkpoint**: run `cooper-grill` first. Run `cooper-architect` when it crosses modules. Commit a harness worth keeping first.
+4. Build it yourself, one measured attempt at a time. Commit what moves the number. Revert what doesn't.
+5. Review per **Review** in the skill.
+6. Verify on the final code: same harness and case, baseline against final, plus the repo's checks. Report an inconclusive or wrong-surface result as such, not as a win. Any later code change, Babysit fixes included, reruns this check for what it touched before it's pushed.
+7. Run `playbooks/open-pr.md`. Stop when it stops.
 
-**Reply:** the verdict, baseline and after with units, run count, range, the limiter, the fix, the artifact path, and the branch it's committed on. **Show:** a before-and-after chart with units, range, and the limiter, and the file map of what changed.
+**Reply:** the verdict, baseline and after with units, run count, range, the limiter, the fix, the artifact path, and the branch. **Show:** a before-and-after chart with units, range, and the limiter, and the file map of what changed.
 
 ## Climb
 
-One change, one measurement, keep or revert. Never stack untested changes. Never claim a win from reading code.
+One change, one measurement, keep or revert. Never stack untested changes.
 
-1. Pick the case and the metric. Run `cooper-how` over the target. Name what moves the number (data size, history, concurrency, state) and pick a case that reproduces the user's complaint. If none does, fix the repro first. Then fix one metric, which direction is better, and a stop rule that pairs a target with a minimum number of tries ("50% faster than baseline, after at least 10 tries"), so a lucky first try can't end the run. Use the user's numbers, or propose them. Show the case, metric, and stop rule and keep going; the user can change them mid-run.
-2. Build the harness, prove it, then freeze it, per `build-the-lever`. Run contrasting workloads: the target case should show the problem and easier cases should separate from it. If they don't, change the workload or the metric. Vet it with the checklist. It prints its error count and a count of work done. Once frozen, one command prints the metric as a median of enough runs to clear the noise. Record the baseline and a green run of the regression gate: the tests that must keep passing.
-3. Open a decision log: `decision.tsv` in a scratch folder outside the repo, one row per try with id, hypothesis, change, before, after, delta, tests, verdict (kept or reverted), and a note. Read it before each try.
-4. Give each hypothesis a mechanism from step 1 ("move X off the startup path; it blocks first paint"), not "try memoizing something". Order them by the list in Fix step 2.
+1. Run `cooper-how` over the target. Name what moves the number (data size, history, concurrency, state) and pick a case that reproduces the complaint. If none does, fix the repro first. Set one metric, its better direction, and a stop rule pairing a target with a minimum number of tries ("50% faster, after at least 10 tries"). Use the user's numbers or propose them, show them, and keep going.
+2. Build, prove, and freeze the harness per `build-the-lever`. The target case must separate from easier workloads. Vet it with the checklist. It prints its error count, a count of work done, and the metric as a median of enough runs to clear the noise. Record the baseline and a green run of the regression gate.
+3. Keep `decision.tsv` in a scratch folder outside the repo, one row per try: id, hypothesis, change, before, after, delta, tests, verdict, note. Read it before each try.
+4. Give each hypothesis a mechanism from step 1, not "try memoizing something". Order them by the list in Fix step 2.
 5. Loop, one hypothesis per try:
-   - Make the change, then measure with the frozen harness and run the gate.
-   - Keep the change only when the metric moves past the noise and the gate stays green. Otherwise revert it fully.
-   - Commit each kept change on its own, staging only its files. Log the row either way.
-6. Push past the first plateau. After several rejects in a row, switch category, combine near-misses, reread the source, or try something bolder. Correctness and simplicity outrank the number: revert a win that breaks behavior, and keep a simplification that holds the number.
-7. Stop when the rule is met, or when the ideas left aren't worth their cost. Don't loosen the rule to meet it, and don't quit with cheap ideas untried. If you're stuck, say so.
-8. Review per **Review** in the skill. It comes before the final check because its fixes change code.
-9. Verify on the final code: run the frozen harness on the final branch against the baseline, plus the regression gate and the repo's checks. Any code change after this, including a Babysit fix, reruns this check for what it touched before it's pushed.
-10. Ship it: keep the commits in the order they landed, and run `playbooks/open-pr.md`, which opens a ready-for-review PR and babysits it. Stop when Open PR stops.
+   - Change, measure with the frozen harness, run the gate.
+   - Keep it only if the metric moves past the noise and the gate stays green. Otherwise revert fully.
+   - Commit each kept change alone, staging only its files. Log the row either way.
+6. After several rejects in a row, switch category, combine near-misses, reread the source, or go bolder. Revert a win that breaks behavior. Keep a simplification that holds the number.
+7. Stop when the rule is met or the remaining ideas aren't worth their cost. Don't loosen the rule or quit with cheap ideas untried. If stuck, say so.
+8. Review per **Review** in the skill.
+9. Verify on the final branch: frozen harness against baseline, the gate, and the repo's checks. Any later code change, Babysit fixes included, reruns this check for what it touched before it's pushed.
+10. Keep commits in landing order and run `playbooks/open-pr.md`. Stop when it stops.
 
-**Reply:** the metric and target, baseline to final with the percent change, tries kept and reverted, each kept change in one line, the `decision.tsv` path, and the next idea you'd try. **Show:** the metric across tries, kept and reverted marked, against the target.
+**Reply:** metric and target, baseline to final with percent change, tries kept and reverted, each kept change in one line, the `decision.tsv` path, and your next idea. **Show:** the metric across tries against the target, kept and reverted marked.
 
-**End-of-work reply:** follow the [required interactive recap](../references/visuals.md#required-end-of-work-recap), with the built-work recap in the visual, `html_preview` then `html_render` before concise caveats and handoff links. This also applies when this playbook ends in a PR or babysit handoff.
+**End-of-work reply:** the [required interactive recap](../references/visuals.md#required-end-of-work-recap) (`html_preview`, then `html_render`) first, then short caveats and links, including when this ends in a PR or babysit handoff.
