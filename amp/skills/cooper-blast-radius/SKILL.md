@@ -19,7 +19,7 @@ Name the one or two facts the change's safety rests on and prove them by running
 
 ## Steps
 
-1. **Read the change,** including behavior the diff doesn't spell out. When the risk depends on why the old code was shaped that way, run `cooper-why` step 2 (`../cooper-why/SKILL.md`).
+1. **Read the change,** including behavior the diff doesn't spell out. When the risk depends on why the old code was shaped that way, read its commits and PRs per `../cooper-why/SKILL.md`.
 2. **Name the one fact** most risks clear on, like "this call only drops cache entries nothing holds anymore". Spend the time here, not on a list of maybes.
 3. **Look where grep stops.**
    - The library's source at the pinned version, plus any local patch.

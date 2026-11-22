@@ -18,7 +18,7 @@ Pick one mode, say which, and put only its steps on the todo list.
    5. Do it where nobody waits on it.
    6. Do it concurrently.
    7. Do it cheaper.
-3. Plan from the profile. A change to the schema, infrastructure, a public interface, or another call that's the user's (see **When** in `../cooper-grill/SKILL.md`) is a **Checkpoint**: run `cooper-grill` first. Run `cooper-architect` when it crosses modules. Commit a harness worth keeping first.
+3. Plan from the profile. A change to the schema, infrastructure, a public interface, or another call that's the user's (see **When** in `../cooper-grill/SKILL.md`) is a **Checkpoint**: run `cooper-grill` first. Run `cooper-architect` when it crosses modules or designs a schema or an API. Commit a harness worth keeping first.
 4. Build it yourself, one measured attempt at a time. Commit what moves the number. Revert what doesn't.
 5. Review per **Review** in the skill.
 6. Verify on the final code: same harness and case, baseline against final, plus the repo's checks. Report an inconclusive or wrong-surface result as such, not as a win. Any later code change, Babysit fixes included, reruns this check for what it touched before it's pushed.

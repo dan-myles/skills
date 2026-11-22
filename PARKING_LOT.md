@@ -95,7 +95,7 @@ Cooper babysits every PR he opens unless told not to, and replies to human revie
 
 **`cooper-improve`**, its own front door because it changes skills or repos, not product code:
 
-- Reflect: three reviewers read a session and propose skill edits.
+- Reflect: Cooper reads a session itself and proposes skill edits (no subagents since 2026-11-22, like pstack's reflect).
 - Eval: tests a skill change blind.
 - Models: recommends source-declaration upgrades from session evidence. It does not apply them; cooper-models handles approved edits.
 - Correct: makes a repo's repeated agent mistakes impossible (architecture, then types, then lint, then tests), proven against a real past mistake.

@@ -35,7 +35,7 @@ The playbook decides the order of work. The repo decides the commands.
 
 - `cooper-how`: how code works.
 - `cooper-why`: why it was built that way.
-- `cooper-architect`: two designs from two model families, merged into one sketch.
+- `cooper-architect`: a type sketch before code; a two-family panel for a large, contested, schema, or API design.
 - `cooper-blast-radius`: what a change breaks outside its diff, with its safety fact proven by running code.
 - `cooper-grill`: settles the user's calls before a schema, infrastructure, or other change that's theirs. Cooper decides everything smaller.
 - `cooper-adversarial-review`: adversaries on two model families try to break a contested change; only run-proven findings survive.

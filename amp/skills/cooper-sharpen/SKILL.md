@@ -10,4 +10,4 @@ I want a deeper version of this task, not a bigger one. Before rewriting it:
 3. Name the specific methods and tools they'd use.
 4. Say what, other than you or me, would show the result is right.
 
-Then rewrite my prompt to ask for exactly that, and hand back the rewrite. Don't do the task. Leave the choices that are mine to make open.
+Then rewrite my prompt to ask for exactly that, and hand back the rewrite. Don't do the task. Have the rewritten prompt ask the agent to prototype any choice an experiment can settle and recommend an option from what it observed. Leave product or taste choices no experiment can settle for me to make.

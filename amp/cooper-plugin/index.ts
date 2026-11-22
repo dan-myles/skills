@@ -64,6 +64,10 @@ const SUBAGENT_INSTRUCTIONS = [
 	'Your work gets reviewed: report what you changed, what you ran and its output, and anything you could not do.',
 	'When the brief says read-only, change no files.',
 	'No one will answer questions: never ask the user anything. Decide from the brief and the code, and list each assumption you made in your final reply.',
+	'The bar in the brief is the whole bar: add no check, gate, sign-off, or review round above it. With no bar stated, the change must be no worse than its base and pass its own tests.',
+	'Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.',
+	'Make any choice you can undo and say what you chose and why. Stop only before a deploy, deleting data, a force-push to a shared branch, or a message to someone outside the run.',
+	'Open any PR ready for review, never as a draft.',
 ].join(' ')
 
 async function archive(ctx: { tools: { call(name: string, input: Record<string, unknown>): Promise<unknown> } }, thread: { id: string; state: { get(): Promise<string> } }) {

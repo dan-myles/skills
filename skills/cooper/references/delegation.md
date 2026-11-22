@@ -18,7 +18,14 @@ Use the harness's native subagent tool only when it honors the declared provider
 - `role`: design, review, research, implementation, test, or general.
 - `mode`: `wait` when this turn needs the result, else `async`. A question ends a wait and grants no approval rights.
 - `clientRequestId`: unique per child and round, reused only to retry that same call.
-- `task`: standalone, since the child sees nothing else from this thread. Absolute context paths, scope, acceptance, the user's decisions it must keep, and output location. Never secrets.
+- `task`: standalone, since the child sees nothing else from this thread. Absolute context paths, scope, acceptance, the user's decisions it must keep, and output location. Never secrets. Include the worker rules below.
+
+Every `task` and worker kickoff carries these worker rules, since the child loads none of Cooper's skills:
+
+- The bar in the task is the whole bar: add no check, gate, sign-off, or review round above it. With no bar stated, the change must be no worse than its base and pass its own tests.
+- Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
+- Never ask a person a question. Make any choice you can undo and say what you chose and why. Stop only before a deploy, deleting data, a force-push to a shared branch, or a message to someone outside the run.
+- Open any PR ready for review, never as a draft.
 
 Tell read-only children so. Writing children get exclusive paths or T3-managed worktrees. Children don't settle or archive themselves or launch children unless their task says so. Their instructions never broaden the parent's approval, messaging, merge, or production-write authority.
 

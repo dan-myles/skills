@@ -19,7 +19,7 @@ Pick one mode, say which, and put only its steps on the todo list.
 ## Explain
 
 1. Run `cooper-how` on the area, and `cooper-why` on the target for a "why" question.
-2. Lay out the answer in `cooper-how`'s sections with `cooper-why`'s findings and confidence. For a choice, recommend one. Apply `explain-the-number` to any measured number it rests on.
+2. Lay out the answer in `cooper-how`'s sections with `cooper-why`'s cited findings, inferences marked. For a choice, recommend one. Apply `explain-the-number` to any measured number it rests on.
 3. Run something for each claim the conclusion depends on (a request, test, script, log line, or the app) and put the output beside it. Mark what you couldn't run as read from code.
 4. Draw it per `creating-views` and open each embed to check it makes its point. Write the few lines it doesn't say, and run `unslop` on them.
 

@@ -35,7 +35,7 @@ Never ask what the code, repo, tracker, or a quick run can answer. Use `cooper-h
 
 When an answer conflicts with something settled or with the code, say so and ask again.
 
-If the user said not to ask, take your recommended answers, mark each a default in the tree and the saved file, and list them in the reply. Irreversible calls, like a deploy, deleting data, or a public API change, still wait for the user.
+If the user said not to ask, take your recommended answers, mark each a default in the tree and the saved file, and list them in the reply. Irreversible calls, like a deploy, deleting data, or a public API change, still wait for the user, and so does every schema or API design.
 
 ## Finish
 

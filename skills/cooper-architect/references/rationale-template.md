@@ -16,7 +16,7 @@ Data structures first, then how data moves through the signatures. The decisions
 
 ## Synthesis decision
 
-Filled in at the merge: the base and why, what came from the other sketch, what was rejected and why, and the judge's verdict.
+After a panel only, filled in at the merge: the base and why, what came from the other sketch, what was rejected and why, and the judge's verdict.
 
 ## Tradeoffs
 
