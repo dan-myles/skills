@@ -106,27 +106,6 @@ source = "skills/cooper-verify"
 [skills.cooper-why]
 source = "skills/cooper-why"
 
-[skills.dispatch]
-source = "skills/dispatch"
-
-[skills.dispatch-setup]
-source = "skills/dispatch-setup"
-
-[skills.dispatch-decompose]
-source = "skills/dispatch-decompose"
-
-[skills.dispatch-chase]
-source = "skills/dispatch-chase"
-
-[skills.dispatch-digest]
-source = "skills/dispatch-digest"
-
-[skills.personal-loadout-programs]
-source = "skills/personal-loadout-programs"
-
-[skills.personal-restart-t3-thread]
-source = "skills/personal-restart-t3-thread"
-
 [programs.gh]
 brew = "gh"
 
@@ -214,6 +193,8 @@ github = { repo = "pingdotgg/t3code", tag = "v*-nightly.*", prerelease = true, a
 [programs.t3]
 github = { repo = "pingdotgg/t3code", tag = "v*-nightly.*", prerelease = true, bin = "t3", asset = { macos-aarch64 = "t3-*-darwin-arm64.tar.gz", linux-x86_64 = "t3-*-linux-x64.tar.gz", linux-aarch64 = "t3-*-linux-arm64.tar.gz" } }
 
+# Rex Server is installed from Superlogical separately. See docs/operations.md.
+
 # Use the existing npm installation on Linux; Homebrew on macOS.
 [programs.agent-browser]
 brew = "agent-browser"
@@ -223,63 +204,6 @@ when = { os = "macos" }
 npm = "agent-browser"
 when = { os = "linux", arch = "x86_64" }
 
-[files.agent-browser-personal]
-source = "files/agent-browser/agent-browser-personal"
-target = "~/.local/bin/agent-browser-personal"
-when = { os = ["linux", "macos"] }
-
-[files.agent-browser-personal-setup]
-source = "files/agent-browser/agent-browser-personal-setup"
-target = "~/.local/bin/agent-browser-personal-setup"
-when = { os = ["linux", "macos"] }
-
-[files.agent-browser-personal-config]
-source = "files/agent-browser/config.json"
-target = "~/.config/agent-browser-personal/config.json"
-when = { os = ["linux", "macos"] }
-
-[programs.bitwarden-cli]
-brew = "bitwarden-cli"
-when = { os = ["linux", "macos"] }
-
-[programs.bitwarden-mcp]
-npm = "@bitwarden/mcp-server"
-when = { os = ["linux", "macos"] }
-
-[files.bitwarden-local]
-source = "files/bitwarden/bitwarden-local"
-target = "~/.local/bin/bitwarden-local"
-when = { os = ["linux", "macos"] }
-
-[files.bitwarden-local-launcher]
-source = "files/bitwarden/launcher.mjs"
-target = "~/.local/lib/loadout/bitwarden/launcher.mjs"
-when = { os = ["linux", "macos"] }
-
-[mcp.bitwarden]
-command = "/bin/sh"
-args = ["-c", 'exec "$HOME/.local/bin/bitwarden-local" mcp']
-when = { os = ["linux", "macos"] }
-
-[skills.personal-vaultwarden]
-source = "skills/personal-vaultwarden"
-
-[files.agent-browser-dashboard-service]
-source = "files/agent-browser/agent-browser-dashboard.service"
-target = "~/.config/systemd/user/agent-browser-dashboard.service"
-when = { os = "linux", arch = "x86_64" }
-
-[files.agent-browser-dashboard-access]
-source = "files/agent-browser/access.conf"
-target = "~/.config/systemd/user/agent-browser-dashboard.service.d/access.conf"
-when = { os = "linux", arch = "x86_64" }
-
-# Compile iOS simulator development apps on Mac build hosts.
-[programs.cocoapods]
-brew = "cocoapods"
-when = { os = "macos" }
-
-# Let remote development simulators reach a worktree's Metro server.
 [programs.cloudflared]
 brew = "cloudflared"
 when = { os = ["linux", "macos"] }

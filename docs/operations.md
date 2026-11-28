@@ -6,10 +6,10 @@ This repository is Dan's [loadout](https://github.com/dan-myles/loadout), the so
 
 ## Profiles and layout
 
-All 55 skills live in `skills/<name>`, following [the starter loadout](https://github.com/dan-myles/loadout/tree/main/examples/starter).
+Skill sources live in `skills/<name>`, following [the starter loadout](https://github.com/dan-myles/loadout/tree/main/examples/starter).
 
-- `loadout.toml` declares the global agents, personal Executor, Claude instructions, and 12 shared skills for every machine.
-- `tags/development.toml` adds Cooper, Dispatch, development programs, the persistent browser helpers, local Bitwarden MCP, and the other coding skills.
+- `loadout.toml` shares four skills and the `executor` MCP with Claude and Codex on every machine.
+- `tags/development.toml` adds Cooper and development programs.
 
 Machines choose a profile locally; no machine needs registering by name.
 
@@ -25,20 +25,20 @@ Machines choose a profile locally; no machine needs registering by name.
 | --- | --- | --- |
 | `claude` | `~/.claude/skills` or `$CLAUDE_CONFIG_DIR/skills` | `claudeAgent` |
 | `codex` | `~/.agents/skills` | `codex` |
-| `cursor` | `~/.cursor/skills` | `cursor` |
-| `grok` | `~/.grok/skills` or `$GROK_HOME/skills` | `grok` |
 
-T3 Code uses these native adapters; it needs no separate `t3` agent. Claude, Codex, and Grok pickup is confirmed for the documented homes; Cursor pickup is inferred. T3 provider instances with custom homes need their own pickup check. Cursor also reads shared skill directories, so `doctor` may warn about duplicate names when several agents get copies.
+T3 Code uses the Claude and Codex adapters. T3 provider instances with custom homes need their own pickup check.
 
 Capy has no documented user-level skills folder, so it isn't declared. Its docs only cover repository `.agents/skills` and `.claude/skills`, Drive, and plugins.
 
-## Shared services
+## Personal skills and services
 
-The global `executor-personal` MCP uses `https://mcp.executor.sh/mcp` for Claude, Codex, Cursor, and Grok. Select Dan's personal team when signing in to Executor in each client on each machine; Loadout distributes the server configuration, not OAuth credentials. See [Executor's sign-in documentation](https://executor.sh/docs/mcp#signing-in-from-the-browser).
+The `executor` MCP uses <https://mcp.executor.sh/mcp> for all enabled agents. Sign in to Executor separately in each client.
 
-The automatic [personal-messaging skill](../skills/personal-messaging/SKILL.md) keeps messages to other people concise and needs Dan's instruction before sending. The automatic [personal-vaultwarden skill](../skills/personal-vaultwarden/SKILL.md) handles credential discovery, secure unlock, and approved-task-only transfer.
+The automatic [personal-messaging skill](../skills/personal-messaging/SKILL.md) keeps messages to other people concise and needs Dan's instruction before sending.
 
-The development profile installs Bitwarden CLI and its official local stdio MCP, pointed at Dan's Vaultwarden on Archie. Machines start logged out; see [Bitwarden setup](bitwarden.md). It also installs agent-browser and a separate persistent personal browser profile; see [personal browser setup](personal-browser.md).
+## Agent tools
+
+The development profile declares Claude Code, Codex, T3 Code Nightly, and its `t3` CLI. Install [Superlogical Rex Server](https://www.superlogical.com/rex/docs/installation) separately on hosts that need persistent terminals. On Linux, follow [Superlogical's installer instructions](https://www.superlogical.com/rex/docs/linux/installation#install). Ubuntu's default `rex` package is an unrelated tool, and Loadout cannot set the vendor's APT pin. On macOS, the server ships with the official Rex app. Stapler already runs the signed server as a launchd service and accepts Rex connections over SSH.
 
 ## Apply on a machine
 
@@ -62,4 +62,4 @@ Before committing skill changes, run `loadout validate .` and the link and heade
 uv run --with pyyaml python -I docs/check-skills.py
 ```
 
-It copies every declared skill into a temporary folder, follows every relative link, and checks that each Cooper and Dispatch skill is manual-only with a matching name.
+It copies every declared skill into a temporary folder, follows every relative link, and checks that each Cooper skill is manual-only with a matching name.

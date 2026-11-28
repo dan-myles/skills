@@ -1,4 +1,4 @@
-"""Check every declared skill: relative links resolve, and Cooper/Dispatch headers match their folders.
+"""Check every declared skill: relative links resolve, and Cooper headers match their folders.
 
 Run: uv run --with pyyaml python -I docs/check-skills.py
 """
@@ -56,7 +56,7 @@ def check(root):
                     failures.add(f"{relative} -> {target}")
                 elif resolved.is_file() and resolved.suffix == ".md":
                     pending.append(resolved)
-    manual = sorted(n for n in skills if n == "cooper" or n.startswith(("cooper-", "dispatch")))
+    manual = sorted(n for n in skills if n == "cooper" or n.startswith("cooper-"))
     for name in manual:
         folder = root / skills[name]["source"]
         header = yaml.safe_load(re.match(r"^---\n(.*?)\n---", (folder / "SKILL.md").read_text(), re.S).group(1))

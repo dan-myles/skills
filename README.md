@@ -1,6 +1,6 @@
 # Dan's loadout
 
-The skills, agents, programs, and MCP servers Dan's machines run, applied by the [loadout](https://github.com/dan-myles/loadout) CLI from `main`. Most of it is **Cooper**, an engineer you hand a task to, and **Dispatch**, the project lead that runs Coopers for a repo. Both run in [T3 Code](https://github.com/pingdotgg/t3code).
+The skills, agents, programs, and MCP servers Dan's machines run, applied by the [loadout](https://github.com/dan-myles/loadout) CLI from `main`. Most of it is **Cooper**, an engineering workflow for [T3 Code](https://github.com/pingdotgg/t3code).
 
 Setting up a machine and where each agent gets its skills: [docs/operations.md](docs/operations.md).
 
@@ -151,7 +151,7 @@ A Checkpoint is any stop for you. There are three kinds, and nothing else stops:
 - **Prototype's pick** between variants.
 - **Babysit's question** about a new, high-stakes review comment.
 
-Answer **Send it** to take Cooper's pick. When Dispatch runs Cooper headless, its brief tells Cooper to skip Checkpoints and report a gate instead.
+Answer **Send it** to take Cooper's pick.
 
 ### Review
 
@@ -170,23 +170,6 @@ cooper:  [plan: Feature → learn → design → build → review → verify →
          Merge-ready, waiting on you.
 ```
 
-## Dispatch
-
-Dispatch is a long-running, pinned T3 thread that leads one repository. It breaks approved work into briefs, launches a Cooper for each in its own worktree, chases CI and stalls, and keeps a board in `.dispatch/<id>/` in the repo. It never writes repo code and never merges.
-
-```mermaid
-flowchart LR
-    you(["You"]) -->|approved work| d["Dispatch<br/>board + journal"]
-    d -->|brief| c1["Cooper"] & c2["Cooper"]
-    c1 & c2 -->|report| d
-    c1 & c2 --> prs(["Merge-ready PRs"])
-    d -->|digest, gates| you
-```
-
-Cooper's skills know nothing about Dispatch. Everything a worker needs from Dispatch, including where to report back, travels in the brief Dispatch writes.
-
-The store, takeover, and model declarations: [docs/dispatch.md](docs/dispatch.md).
-
 ## The cast
 
 | Skill | What it's for |
@@ -203,7 +186,6 @@ The store, takeover, and model declarations: [docs/dispatch.md](docs/dispatch.md
 | `/cooper-models` | Reviews and upgrades the model declared at each launch step. |
 | `/cooper-improve` | Cooper learns from a session that went sideways and fixes his own skills. |
 | `cooper-principle-*` | 24 short engineering principles Cooper reads when a step needs one. |
-| `dispatch`, `dispatch-*` | The project lead and its setup, decompose, chase, and digest modes. |
 
 ## House rules
 

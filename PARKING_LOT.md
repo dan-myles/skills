@@ -4,7 +4,7 @@ Where the Cooper work stands, for the next agent who picks it up. Read this befo
 
 ## What this repo is
 
-Dan's loadout, applied by the loadout CLI from this repository's `main` branch. `loadout.toml` is the deployment contract for every machine. `tags/development.toml` adds Cooper, Dispatch, and the coding tools on machines that locally select development: Stapler (the Mac Studio) and Paperclip. The MacBook Pro is base only. See `docs/operations.md` for setup.
+Dan's loadout, applied by the loadout CLI from this repository's `main` branch. `loadout.toml` is the deployment contract for every machine. `tags/development.toml` adds Cooper and the coding tools on machines that select development: Stapler and Paperclip. The MacBook Pro is base only. See `docs/operations.md` for setup.
 
 All skill folders live under `skills/`, matching the Loadout starter.
 
@@ -15,16 +15,12 @@ Also here, outside Cooper:
 
 - `personal-messaging`: automatically guides drafts and authorized messages to other people on Dan's behalf. Global, with distinct agent identity and Dan-draft modes.
 - `unslop`: cuts AI tells from writing. Global and unprefixed on purpose.
-- `personal-vaultwarden`: automatically discovers and uses the correct vault credential for an authorized task. Secure file input handles headless unlock; direct transfer keeps secrets out of model output. Lives with the CLI and local MCP in the development profile.
-- `personal-loadout-programs`: automatically offers to declare a program in this loadout when one is installed and looks cross-machine, with the manager rules learned while declaring Tailscale, Claude Code, Codex, and T3 Code. Lives in the development profile, since the box never declares programs.
-- `personal-restart-t3-thread`: restarts a T3 thread's provider session so it reloads MCP servers. It settles the thread, waits for the detach in T3's event log (read-only), unsettles it and sends the continuation. A thread restarting itself hands off to a temporary helper thread. Development profile. Requested by Dan through his agent, 2026-11-02, with automatic invocation so a thread can restart itself.
-- `personal-tailscale-ssh`: automatically handles work on Dan's other machines through passwordless Tailscale SSH. Dan explicitly requested automatic invocation. Records verified stapler (the Mac Studio), Archie, and Paperclip accounts.
 - `ketchup`: catches Dan up on a chat since his last message and lists every call waiting on him. Unprefixed like `unslop`, but manual-only. Ported from pstack's `ketchup` (2026-10-20).
-- `personal-*`: Dan's one-off automations (GameStock PR review, Mercury receipts, Paper comment watch) and third-party skills Dan is trying out (`personal-anatomy`, from skills.wheresryan.sh/anatomy, MIT; `personal-taste`, Leon Lin's taste-skill v2 from github.com/Leonxlnx/taste-skill at f624f37, MIT; `personal-landing-page-design` and `personal-design-to-motion`, Elaya's ai-design-skills from github.com/elayadesign/ai-design-skills at a2735a3, MIT). Third-party skills are copied as is with only `name` changed (plus the manual-only flags) and keep their LICENSE. Every `personal-*` skill is manual-only except `personal-tailscale-ssh` (Dan's call, 2026-10-26), `personal-loadout-programs` (Dan's call, 2026-10-29), `personal-vaultwarden` (Dan's call, 2026-10-29), `personal-messaging` (Dan's call, 2026-10-30), and `personal-restart-t3-thread` (Dan's request, 2026-11-02).
+- `personal-taste`: Leon Lin's taste-skill v2, from `Leonxlnx/taste-skill` at `f624f37` (MIT). Manual-only.
 
 ## Status
 
-Cooper and Dispatch run on Dan's real repos (CrabStock and GameStock each have a Dispatch). Watch real runs before adding more skills.
+Dan uses Cooper on real repos. Dispatch was retired from this loadout. The history below describes its former setup.
 
 ## Ground rules
 
@@ -34,11 +30,7 @@ Cooper and Dispatch run on Dan's real repos (CrabStock and GameStock each have a
 - Explain to Dan with rendered visuals, and keep the text to what the visual doesn't say.
 - Ask Dan with the question tool (`AskUserQuestion` in Claude Code and T3), the recommended option first. The confirm option is labeled **Send it**, and Dan types "send it" to approve. Cooper's rule is **How to ask** in `skills/cooper/SKILL.md`.
 - Commit messages are short and lowercase (`add cooper-verify`, `cooper: add perf playbook`). Commit and push only when Dan asks.
-- Never print or copy secrets. Credentials go through `personal-vaultwarden`.
-
-## Cooper and Dispatch
-
-Cooper is a software engineer and nothing else: no `cooper` or `cooper-*` skill mentions Dispatch. Dispatch is a pinned long-running T3 project thread scoped to one repo, with portable state under `.dispatch/<id>/`, and it owns everything about coordinating Coopers: the brief (`skills/dispatch/references/brief.md`), which carries the report-back instructions, and settling (`skills/dispatch/references/settling.md`). Cooper's own Orchestrate playbook can run Cooper worker threads too, but keeps no store; its kickoff carries the report-back line.
+- Never print or copy secrets.
 
 ## Adding or renaming a skill
 
@@ -47,16 +39,14 @@ Do all of these together:
 1. Create the folder under `skills/`. Its folder name and `name:` in `SKILL.md` frontmatter match.
 2. `disable-model-invocation: true` in the frontmatter unless Dan explicitly requests automatic invocation, as for the automatic personal skills above.
 3. `agents/openai.yaml` with the same name and `allow_implicit_invocation: false`, or `true` for an explicitly automatic skill.
-4. Add `[skills.<name>] source = "skills/<name>"` to `tags/development.toml` for `cooper` and `cooper-*`, or `loadout.toml` for the requested non-coding set. Personal skills tied to coding-only tooling, such as `personal-vaultwarden`, belong in the development profile.
+4. Add `[skills.<name>] source = "skills/<name>"` to `tags/development.toml` for skills tied to coding tools, or `loadout.toml` for skills shared with every machine.
 5. Run `loadout validate .` and `loadout plan --loadout .`, then commit and push only when Dan asks. Apply approved changes per `docs/operations.md`; do not hand-edit agent links.
 6. Add it to the skills list in `skills/cooper-improve/SKILL.md`, and to `skills/cooper/SKILL.md` if Cooper uses it.
 7. Run `unslop` on new prose.
 
-## Cooper and Dispatch's home
+## Cooper's home
 
 Cooper saves grills to `~/.cooper/grills/`. Orchestrate keeps no store. Launch settings live directly at each launching step; scoped explicit user instructions may override a job. `cooper-models` upgrades those skill source declarations.
-
-Dispatch owns `.dispatch/<id>/` inside one repository, never a global instance lookup. The store ID derives from the initial thread's exact ID; metadata separates that immutable identity from the current owner and generation. Markdown board, journal, decisions, briefs, reports and explicit Wayfinder maps are Git-shareable. Read `skills/dispatch/references/project-state.md` for the format, save/share and explicit takeover protocol, privacy exclusions, and inaccessible-worker recovery. Git is not a distributed lock. No silent adoption or concurrent writing to another owner's store is allowed.
 
 ## Map
 

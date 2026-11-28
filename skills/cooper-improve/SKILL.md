@@ -20,8 +20,6 @@ Every edit traces back to a real session.
 
 The cooper- skills are folders next to this one: `cooper`, `cooper-how`, `cooper-why`, `cooper-architect`, `cooper-adversarial-review`, `cooper-blast-radius`, `cooper-grill`, `cooper-sharpen`, `cooper-no-comments`, `cooper-models`, `cooper-verify`, `cooper-improve`, and `cooper-principle-*`. Resolve this folder's real path first. Edit the authoring checkout, never the installed copies in the stable Skills Manager library, then import through Skills Manager CLI and deploy per the repo's deployment instructions, preserving library-only edits. Never point agent skill links into a checkout whose branch can change.
 
-`personal-messaging` and `personal-vaultwarden` are automatic siblings sourced in Dan's Loadout. Deploy them through Loadout, not Skills Manager.
-
 ## Where a lesson lands
 
 Exactly one place:

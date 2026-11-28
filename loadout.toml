@@ -2,37 +2,13 @@
 version = 1
 
 [agents]
-enabled = ["claude", "codex", "cursor", "grok"]
+enabled = ["claude", "codex"]
 
-[mcp.executor-personal]
+[mcp.executor]
 url = "https://mcp.executor.sh/mcp"
 
 [skills.ketchup]
 source = "skills/ketchup"
-
-[skills.personal-anatomy]
-source = "skills/personal-anatomy"
-
-[skills.personal-dan-review]
-source = "skills/personal-dan-review"
-
-[skills.personal-design-to-motion]
-source = "skills/personal-design-to-motion"
-
-[skills.personal-landing-page-design]
-source = "skills/personal-landing-page-design"
-
-[skills.personal-mercury-receipts]
-source = "skills/personal-mercury-receipts"
-
-[skills.personal-paper-comment-watch]
-source = "skills/personal-paper-comment-watch"
-
-[skills.personal-tailscale-ssh]
-source = "skills/personal-tailscale-ssh"
-
-[skills.personal-takeone]
-source = "skills/personal-takeone"
 
 [skills.personal-taste]
 source = "skills/personal-taste"
@@ -42,7 +18,3 @@ source = "skills/unslop"
 
 [skills.personal-messaging]
 source = "skills/personal-messaging"
-
-[instructions.claude]
-source = "instructions/CLAUDE.md"
-agents = ["claude"]

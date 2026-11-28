@@ -43,8 +43,6 @@ Start each launching step's subagent on the model, options, and provider family 
 
 To drive the app, follow the repo's verify skill (`verify`, `verify-*`, or older `cooper-verify-*` under `.claude/skills/` or `.agents/skills/`): its launch, doctor, cleanup, and the recipe for every entry point the change touches. With none, use the harness's tools and offer `/cooper-verify` once. If a recipe is wrong, check another way and note the drift, pointing to `/cooper-verify maintain`.
 
-For passwords, logins, API credentials, or vault access, load `../personal-vaultwarden/SKILL.md`.
-
 ## Standing rules
 
 - **Do less.** Smallest change that solves it. Remove before you add. Nothing "just in case". (`laziness-protocol`, `subtract-before-you-add`)
