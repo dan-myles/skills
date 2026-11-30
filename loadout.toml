@@ -7,6 +7,9 @@ enabled = ["claude", "codex"]
 [mcp.executor]
 url = "https://mcp.executor.sh/mcp"
 
+[mcp.executor-work]
+url = "https://mcp.executor.sh/mcp"
+
 [programs.zsh]
 apt = "zsh"
 dnf = "zsh"
