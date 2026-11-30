@@ -7,6 +7,18 @@ enabled = ["claude", "codex"]
 [mcp.executor]
 url = "https://mcp.executor.sh/mcp"
 
+[programs.zsh]
+apt = "zsh"
+dnf = "zsh"
+pacman = "zsh"
+zypper = "zsh"
+when = { os = "linux" }
+
+[files.zshrc]
+source = "files/zsh/zshrc"
+target = "~/.zshrc"
+when = { os = ["macos", "linux"] }
+
 [skills.ketchup]
 source = "skills/ketchup"
 

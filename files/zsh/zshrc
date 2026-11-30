@@ -1,0 +1,65 @@
+# Loadout's shared interactive Zsh settings.
+if [[ $OSTYPE == darwin* ]] && [[ -z ${HOMEBREW_PREFIX:-} ]]; then
+  if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  elif [[ -x /usr/local/bin/brew ]]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+  fi
+fi
+
+typeset -U path
+path=("$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/.bun/bin" "${path[@]}")
+if [[ -z ${PNPM_HOME:-} ]]; then
+  if [[ $OSTYPE == darwin* ]]; then
+    PNPM_HOME="$HOME/Library/pnpm"
+  else
+    PNPM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"
+  fi
+fi
+if [[ -d $PNPM_HOME ]]; then
+  export PNPM_HOME
+  path=("$PNPM_HOME" "${path[@]}")
+fi
+path+=("${GOBIN:-${${GOPATH:-$HOME/go}%%:*}/bin}")
+
+HISTFILE=${HISTFILE:-$HOME/.zsh_history}
+HISTSIZE=10000
+SAVEHIST=10000
+setopt EXTENDED_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+bindkey -v
+PROMPT='%n@%m %~ %# '
+
+if [[ -z ${EDITOR:-} ]]; then
+  if (( $+commands[nvim] )); then
+    export EDITOR=nvim
+  else
+    export EDITOR=vi
+  fi
+fi
+
+if (( $+commands[gls] )); then
+  alias ls='gls --color=auto --group-directories-first'
+elif [[ $OSTYPE == darwin* ]]; then
+  alias ls='ls -G'
+else
+  alias ls='ls --color=auto'
+fi
+alias la='ls -lah'
+alias ..='cd ..'
+if (( $+commands[python3] )); then
+  alias python='python3'
+fi
+
+if [[ -t 0 && -t 1 ]] && (( $+commands[fzf] )); then
+  source <(fzf --zsh 2>/dev/null)
+fi
+
+# Keep plugins, prompt themes, and machine-specific paths here.
+if [[ -r ${ZDOTDIR:-$HOME}/.zshrc.local ]]; then
+  source "${ZDOTDIR:-$HOME}/.zshrc.local"
+fi
+
+if (( ! $+functions[compdef] )); then
+  autoload -Uz compinit
+  compinit
+fi

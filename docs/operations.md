@@ -8,7 +8,7 @@ This repository is Dan's [loadout](https://github.com/dan-myles/loadout), the so
 
 Skill sources live in `skills/<name>`, following [the starter loadout](https://github.com/dan-myles/loadout/tree/main/examples/starter).
 
-- `loadout.toml` shares four skills and the `executor` MCP with Claude and Codex on every machine.
+- `loadout.toml` shares four skills and the `executor` MCP with Claude and Codex. It also sets up Zsh on macOS and Linux.
 - `tags/development.toml` adds Cooper and development programs.
 
 Machines choose a profile locally; no machine needs registering by name.
@@ -39,6 +39,12 @@ The automatic [personal-messaging skill](../skills/personal-messaging/SKILL.md) 
 ## Agent tools
 
 The development profile declares Claude Code, Codex, T3 Code Nightly, and its `t3` CLI. Install [Superlogical Rex Server](https://www.superlogical.com/rex/docs/installation) separately on hosts that need persistent terminals. On Linux, follow [Superlogical's installer instructions](https://www.superlogical.com/rex/docs/linux/installation#install). Ubuntu's default `rex` package is an unrelated tool, and Loadout cannot set the vendor's APT pin. On macOS, the server ships with the official Rex app. Stapler already runs the signed server as a launchd service and accepts Rex connections over SSH.
+
+## Zsh
+
+Loadout manages `~/.zshrc` on macOS and Linux. Put machine-specific aliases, prompts, and plugins in `~/.zshrc.local`. If you already have a `.zshrc`, move those settings into `.zshrc.local` before applying and check `loadout plan` for replacements.
+
+macOS uses its built-in Zsh. On Linux, the first install needs `loadout apply --elevated` if Zsh is missing. Set Zsh as your login shell with `chsh -s "$(command -v zsh)"` if you want it to start by default.
 
 ## Apply on a machine
 
