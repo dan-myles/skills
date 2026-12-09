@@ -40,12 +40,18 @@ The automatic [personal-messaging skill](../skills/personal-messaging/SKILL.md) 
 
 The development profile declares Claude Code, Codex, T3 Code Nightly, and its `t3` CLI. Install [Superlogical Rex Server](https://www.superlogical.com/rex/docs/installation) separately on hosts that need persistent terminals. On Linux, follow [Superlogical's installer instructions](https://www.superlogical.com/rex/docs/linux/installation#install). Ubuntu's default `rex` package is an unrelated tool, and Loadout cannot set the vendor's APT pin. On macOS, the server ships with the official Rex app. Stapler already runs the signed server as a launchd service and accepts Rex connections over SSH.
 
-Every Mac gets the `cua-driver` MCP server, which lets agents see and operate desktop apps. Loadout writes the MCP entry but can't install the driver, because macOS permissions only stick to `/Applications/CuaDriver.app`. Install it once with Cua's script, telling it to leave agent configs to Loadout, then approve Accessibility and Screen Recording:
+Every machine gets Cua Driver and its `cua-driver` MCP server, which lets agents see and operate desktop apps. Loadout installs the Homebrew `cuadriver` cask on macOS and the binary from Cua's GitHub releases on Linux.
+
+On a new Mac, after the first apply, clear the download flag from your own Terminal, then approve Accessibility and Screen Recording:
 
 ```sh
-curl -fsSL https://cua.ai/driver/install.sh | bash -s -- --no-connect
+xattr -dr com.apple.quarantine /Applications/CuaDriver.app
 cua-driver permissions grant
 ```
+
+Homebrew marks the app as downloaded, and macOS then holds every launch for a first-open approval. Cua Driver always starts in the background, so that dialog never appears, and its processes hang before they run (`cua-driver status` says the daemon isn't running). This Homebrew has no `--no-quarantine`. Agent apps like T3 Code can't clear the flag either, because macOS blocks them from modifying other apps. Run `xattr` from Terminal, and if macOS asks to let Terminal modify apps, allow it. A cask upgrade sets the flag again.
+
+Don't use Cua's install script or `cua-driver connect`: the script installs a second copy outside Homebrew, and `connect` writes MCP entries that Loadout owns.
 
 ## Zsh
 

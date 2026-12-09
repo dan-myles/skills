@@ -10,12 +10,18 @@ url = "https://mcp.executor.sh/mcp"
 [mcp.executor-work]
 url = "https://mcp.executor.sh/mcp"
 
-# Computer use on macOS. Cua's installer puts the driver in /Applications/CuaDriver.app, which
-# macOS permissions require and loadout can't do, so install it once by hand. See docs/operations.md.
+# Computer use: lets agents see and operate desktop apps. On macOS the official cask puts
+# CuaDriver.app in /Applications, where its Accessibility and Screen Recording grants stick, and
+# links `cua-driver` into Homebrew's bin. Linux takes the bare binary from Cua's GitHub releases,
+# all marked prerelease; the tag pattern skips the nightlies. Grant permissions once per Mac, see
+# docs/operations.md.
+[programs.cua-driver]
+cask = "cuadriver"
+github = { repo = "trycua/cua", tag = "cua-driver-rs-v*", prerelease = true, bin = "cua-driver", asset = { linux-x86_64 = "cua-driver-rs-*-linux-x86_64-binary.tar.gz", linux-aarch64 = "cua-driver-rs-*-linux-arm64-binary.tar.gz" } }
+
 [mcp.cua-driver]
 command = "cua-driver"
 args = ["mcp"]
-when = { os = "macos" }
 
 [programs.zsh]
 apt = "zsh"
