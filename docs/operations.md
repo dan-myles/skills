@@ -40,6 +40,13 @@ The automatic [personal-messaging skill](../skills/personal-messaging/SKILL.md) 
 
 The development profile declares Claude Code, Codex, T3 Code Nightly, and its `t3` CLI. Install [Superlogical Rex Server](https://www.superlogical.com/rex/docs/installation) separately on hosts that need persistent terminals. On Linux, follow [Superlogical's installer instructions](https://www.superlogical.com/rex/docs/linux/installation#install). Ubuntu's default `rex` package is an unrelated tool, and Loadout cannot set the vendor's APT pin. On macOS, the server ships with the official Rex app. Stapler already runs the signed server as a launchd service and accepts Rex connections over SSH.
 
+Every Mac gets the `cua-driver` MCP server, which lets agents see and operate desktop apps. Loadout writes the MCP entry but can't install the driver, because macOS permissions only stick to `/Applications/CuaDriver.app`. Install it once with Cua's script, telling it to leave agent configs to Loadout, then approve Accessibility and Screen Recording:
+
+```sh
+curl -fsSL https://cua.ai/driver/install.sh | bash -s -- --no-connect
+cua-driver permissions grant
+```
+
 ## Zsh
 
 Loadout manages `~/.zshrc` on macOS and Linux. Put machine-specific aliases, prompts, and plugins in `~/.zshrc.local`. If you already have a `.zshrc`, move those settings into `.zshrc.local` before applying and check `loadout plan` for replacements.

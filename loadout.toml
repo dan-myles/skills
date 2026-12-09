@@ -10,6 +10,13 @@ url = "https://mcp.executor.sh/mcp"
 [mcp.executor-work]
 url = "https://mcp.executor.sh/mcp"
 
+# Computer use on macOS. Cua's installer puts the driver in /Applications/CuaDriver.app, which
+# macOS permissions require and loadout can't do, so install it once by hand. See docs/operations.md.
+[mcp.cua-driver]
+command = "cua-driver"
+args = ["mcp"]
+when = { os = "macos" }
+
 [programs.zsh]
 apt = "zsh"
 dnf = "zsh"
