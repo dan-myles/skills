@@ -32,7 +32,7 @@ Capy has no user-level skills folder, so loadout doesn't declare it. Capy thread
 
 ## Personal skills and services
 
-The `executor` MCP uses <https://mcp.executor.sh/mcp> for all enabled agents. Sign in to Executor separately in each client.
+The `executor` MCP uses <https://mcp.executor.sh/mcp> for all enabled agents. Sign in to Executor separately in each client. The automatic [executor skill](../skills/executor/SKILL.md) tells every agent that its services come through Executor (`executor` for personal accounts, `executor-work` for work) and how to search, call, and resume its tools.
 
 The automatic [personal-messaging skill](../skills/personal-messaging/SKILL.md) keeps messages to other people concise and needs Dan's instruction before sending.
 
