@@ -33,7 +33,7 @@ Write a rubric of three to six criteria for a good design on this task, shown on
 
 ## 4. Sketch
 
-Two designers at the same time. Designer A uses `claude-fable-5-2` with `{effort: xhigh}` on provider family `claudeAgent`. Designer B uses `gpt-6.1-sol` with `{reasoningEffort: xhigh}` on provider family `codex`. Start them per [launch mechanics](../cooper/references/delegation.md) with the task, the grounding path, their folder, and `references/designer-prompt.md`. Each writes a sketch and a `rationale.md` per `references/rationale-template.md`. The two must be different whole shapes.
+Two designers at the same time. Designer A uses `claude-fable-5-2` with `{effort: xhigh}` on provider family `claudeAgent`. Designer B uses `gpt-6.2-sol` with `{reasoningEffort: xhigh}` on provider family `codex`. Start them per [launch mechanics](../cooper/references/delegation.md) with the task, the grounding path, their folder, and `references/designer-prompt.md`. Each writes a sketch and a `rationale.md` per `references/rationale-template.md`. The two must be different whole shapes.
 
 If a designer fails, keep the other sketch and report the gap. A sketch you draft yourself doesn't replace it. Retry the declared model or get the user's explicit override before calling it done.
 

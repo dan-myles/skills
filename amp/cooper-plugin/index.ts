@@ -44,8 +44,8 @@ const UNLISTED = [
 const MODELS = {
 	'claude-fable-5-2': 'anthropic/claude-fable-5-2',
 	'claude-opus-5-5': 'anthropic/claude-opus-5-5',
-	'gpt-6-astra': 'openai/gpt-6-astra',
-	'gpt-6.1-sol': 'openai/gpt-6.1-sol',
+	'gpt-6.3-astra': 'openai/gpt-6.3-astra',
+	'gpt-6.2-sol': 'openai/gpt-6.2-sol',
 } as const
 const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'] as const
 type Model = keyof typeof MODELS

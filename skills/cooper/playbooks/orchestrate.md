@@ -8,7 +8,7 @@ Keep no store. State is what T3 (or Capy) and GitHub show now: your worker threa
 
 - **This thread coordinates.** It frames, writes kickoffs, reads results, and decides. It never edits product code; conflict fixes and restacks are units too.
 - **One worker per unit**, started with `t3_thread_launch`: a plain PR-style title with no prefix, `modelSelection` `claude-opus-5-5` with `{effort: high}` on provider family `claudeAgent`, `workspaceStrategy: {type: "worktree", baseRef: <base>, branch: <unit branch>, startFromOrigin: false}`, and the kickoff as `message`. In Capy: a subagent on `anthropic/claude-opus-5-5` with `reasoning_mode: "high"`, `machine: "fresh"` (or `"device"` on a paired device), the unit branch in `repos`, and the kickoff as `prompt`. It runs Cooper's matching playbook to a merge-ready PR and is the only one who pushes, rebases, or retargets its branch.
-- **One verifier per PR**, not its author: a `delegate_task` child using `gpt-6-astra` with `{reasoningEffort: xhigh}` on provider family `codex`, per [launch mechanics](../references/delegation.md). It runs the checks and edits nothing.
+- **One verifier per PR**, not its author: a `delegate_task` child using `gpt-6.3-astra` with `{reasoningEffort: xhigh}` on provider family `codex`, per [launch mechanics](../references/delegation.md). It runs the checks and edits nothing.
 - **Two levels only**, and at most four workers in flight. Start the next as each finishes.
 
 ## The kickoff

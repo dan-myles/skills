@@ -132,7 +132,7 @@ Name the decision, gather references, build throwaway variants in `/tmp` behind 
 - A fix reruns the playbook's final check before it's pushed, and that proof is posted as a PR comment.
 - Waits with T3's PR watch, not polling. Stops at merge-ready. Never merges.
 
-At merge-ready, a **verifier** on GPT-6 Astra, a different model family from the author, checks out each PR's head, reruns the checks and the proof, and returns pass or fail for that SHA.
+At merge-ready, a **verifier** on GPT-6.3 Astra, a different model family from the author, checks out each PR's head, reruns the checks and the proof, and returns pass or fail for that SHA.
 
 </details>
 
