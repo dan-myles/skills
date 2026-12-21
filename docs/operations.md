@@ -28,11 +28,11 @@ Machines choose a profile locally; no machine needs registering by name.
 
 T3 Code uses the Claude and Codex adapters. T3 provider instances with custom homes need their own pickup check.
 
-Capy has no user-level skills folder, so loadout doesn't declare it. Capy threads get every skill in `skills/` from Dan's personal Capy Drive, which [personal-capy-sync](../skills/personal-capy-sync/SKILL.md) mirrors from `main`: push, then run `$personal-capy-sync` in a Capy thread. `ketchup` and `unslop` stay in the GameStock org Drive instead.
+Capy has no user-level skills folder, so loadout doesn't declare it. Capy threads get every skill in `skills/` from Dan's personal Capy Drive, which [personal-capy-sync](../skills/personal-capy-sync/SKILL.md) mirrors from `main`: push, then run `$personal-capy-sync` in a Capy thread.
 
 ## Personal skills and services
 
-The `executor` MCP uses <https://mcp.executor.sh/mcp> for all enabled agents. Sign in to Executor separately in each client. The automatic [executor skill](../skills/executor/SKILL.md) tells every agent that its services come through Executor (`executor` for personal accounts, `executor-work` for work) and how to search, call, and resume its tools.
+The `executor` MCP uses <https://mcp.executor.sh/mcp> for all enabled agents. Sign in to Executor separately in each client.
 
 The automatic [personal-messaging skill](../skills/personal-messaging/SKILL.md) keeps messages to other people concise and needs Dan's instruction before sending.
 

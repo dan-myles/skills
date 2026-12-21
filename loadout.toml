@@ -44,8 +44,5 @@ source = "skills/personal-taste"
 [skills.unslop]
 source = "skills/unslop"
 
-[skills.executor]
-source = "skills/executor"
-
 [skills.personal-messaging]
 source = "skills/personal-messaging"
