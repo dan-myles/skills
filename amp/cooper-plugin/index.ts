@@ -43,7 +43,7 @@ const UNLISTED = [
 
 const MODELS = {
 	'claude-fable-5-2': 'anthropic/claude-fable-5-2',
-	'claude-opus-5-5': 'anthropic/claude-opus-5-5',
+	'claude-opus-5-6': 'anthropic/claude-opus-5-6',
 	'gpt-6.3-astra': 'openai/gpt-6.3-astra',
 	'gpt-6.2-sol': 'openai/gpt-6.2-sol',
 } as const
@@ -90,7 +90,7 @@ export default async function (amp: PluginAPI) {
 	const cooper = amp.createAgent({
 		name: 'Cooper',
 		extends: 'high',
-		model: MODELS['claude-opus-5-5'],
+		model: MODELS['claude-opus-5-6'],
 		reasoningEffort: 'high',
 		instructions: MODE_INSTRUCTIONS,
 		tools: {

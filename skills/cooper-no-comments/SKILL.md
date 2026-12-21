@@ -14,7 +14,7 @@ The files or diff the caller names, else the current branch's diff against its b
 
 ## Steps
 
-1. **Start the Sicko.** One read-only subagent using `claude-opus-5-5` with `{effort: high}` on provider family `claudeAgent`, started per [launch mechanics](../cooper/references/delegation.md). Its task is `references/comment-sicko.md` in full, plus the repo's absolute path and the scope as a file list or diff command. Don't add rules or soften its own.
+1. **Start the Sicko.** One read-only subagent using `claude-opus-5-6` with `{effort: high}` on provider family `claudeAgent`, started per [launch mechanics](../cooper/references/delegation.md). Its task is `references/comment-sicko.md` in full, plus the repo's absolute path and the scope as a file list or diff command. Don't add rules or soften its own.
 2. **Check the report.** Its verdicts stand unless they break its own rules. Reject entries outside the scope or with `file:line`s that don't match, kills of comments that clearly fit the leash (license header, public API doc, proven vendor quirk), `MUST KILL` reasons that misstate the code, and flags blaming deliberate code the user approved.
 
    A `MUST KILL` on a surprise in our own code stays, comment dead. A keep stands only with proof it's about something we can't change. Add in-scope suppressions it missed; one hiding a correctness or safety rule is a `MUST KILL`. Before accepting a thin keep or kill on an `IMPORTANT` or `do not remove`, run `cooper-how` or `cooper-why` (`../cooper-how/SKILL.md`, `../cooper-why/SKILL.md`) on its symbol. Still unclear, the comment goes.

@@ -18,7 +18,7 @@ Adversaries try to break a change or a design. A finding survives only when a ru
 
 ## 2. Fan out
 
-Start two adversaries at once per [launch mechanics](../cooper/references/delegation.md), each in its own isolated checkout: `delegate_task` with `isolation: "worktree"` in T3, a `device` or `fresh` subagent in Capy. Adversary A uses `claude-opus-5-5` with `{effort: xhigh}` on provider family `claudeAgent`. Adversary B uses `gpt-6.2-sol` with `{reasoningEffort: xhigh}` on provider family `codex`. Give both the same filled [adversary prompt](references/adversary-prompt.md) with absolute paths. Keep the two-model panel unless the user explicitly changes it.
+Start two adversaries at once per [launch mechanics](../cooper/references/delegation.md), each in its own isolated checkout: `delegate_task` with `isolation: "worktree"` in T3, a `device` or `fresh` subagent in Capy. Adversary A uses `claude-opus-5-6` with `{effort: xhigh}` on provider family `claudeAgent`. Adversary B uses `gpt-6.2-sol` with `{reasoningEffort: xhigh}` on provider family `codex`. Give both the same filled [adversary prompt](references/adversary-prompt.md) with absolute paths. Keep the two-model panel unless the user explicitly changes it.
 
 If an adversary fails, keep the survivor's evidence and report the gap. Without the user's explicit override, don't substitute a model or call the review complete.
 

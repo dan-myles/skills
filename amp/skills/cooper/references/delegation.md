@@ -1,12 +1,12 @@
 # Starting a subagent
 
-The launching step states the exact model and effort ("uses `claude-opus-5-5` with `{effort: high}`"). Use them unless the user explicitly overrides this job; keep the override's source and scope. Ignore the provider family; it's for other harnesses.
+The launching step states the exact model and effort ("uses `claude-opus-5-6` with `{effort: high}`"). Use them unless the user explicitly overrides this job; keep the override's source and scope. Ignore the provider family; it's for other harnesses.
 
 ## `cooper_subagent`
 
 Start every declared subagent with `cooper_subagent`:
 
-- `model`: exactly as declared (`claude-fable-5-2`, `claude-opus-5-5`, `gpt-6.3-astra`, or `gpt-6.2-sol`).
+- `model`: exactly as declared (`claude-fable-5-2`, `claude-opus-5-6`, `gpt-6.3-astra`, or `gpt-6.2-sol`).
 - `effort`: the declared `effort` or `reasoningEffort` value.
 - `brief`: standalone, since the subagent sees nothing else from this thread. The goal, absolute paths, scope, what done looks like, the user's decisions it must keep, and where to write output. Never secrets. `cooper_subagent` adds Cooper's worker rules itself: the brief's bar is the whole bar, block only on a failing run or a user-facing bug, never ask, make undoable choices, open PRs ready. So state the bar.
 - `timeoutMinutes`: optional, default 30. Raise it for a long build.
