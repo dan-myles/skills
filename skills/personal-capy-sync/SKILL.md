@@ -1,7 +1,7 @@
 ---
 name: personal-capy-sync
 disable-model-invocation: true
-description: "Sync Dan's skills repo (dan-myles/skills, main) into his personal Capy Drive, so Capy threads run the same skills as Claude Code and Codex. Mirrors every skill under skills/: adds new ones, updates changed ones, and removes ones the repo dropped. Never touches the org Drive. Manual-only: `$personal-capy-sync` in Capy, after pushing skill changes to main."
+description: "Sync Dan's skills repo (dan-myles/skills, main) into his personal Capy Drive, which is where Capy threads load them from. Mirrors every skill under skills/: adds new ones, updates changed ones, and removes ones the repo dropped. Never touches the org Drive. Manual-only: `$personal-capy-sync` in Capy, after pushing skill changes to main."
 ---
 
 # Capy sync

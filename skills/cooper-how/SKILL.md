@@ -16,4 +16,4 @@ Without subagents, do it yourself from the same brief.
 
 ## 2. Present
 
-Hand the user the explainer's answer. Light edits for clarity or conversation context are fine; don't rewrite its substance. Sections, dropping any that don't apply: Overview, Key concepts, How it works, Where things live, Gotchas. In T3 or Capy, present it as a rendered HTML page per `../cooper/references/visuals.md`, never as text alone: How it works as a flow with `file:line` on each step, and Where things live as a map. Keep the rest short.
+Hand the user the explainer's answer. Light edits for clarity or conversation context are fine; don't rewrite its substance. Sections, dropping any that don't apply: Overview, Key concepts, How it works, Where things live, Gotchas. Present it as an HTML page per `../cooper/references/visuals.md`, never as text alone: How it works as a flow with `file:line` on each step, and Where things live as a map. Keep the rest short.

@@ -9,7 +9,7 @@ Dan's loadout, applied by the loadout CLI from this repository's `main` branch. 
 All skill folders live under `skills/`, matching the Loadout starter.
 
 
-Most of it is **Cooper**: Dan's agent persona and his software workflow, a set of `cooper-` skills. Cooper is a port of pstack, a Cursor plugin, rewritten in our own words and rebuilt for T3 Code.
+Most of it is **Cooper**: Dan's agent persona and his software workflow, a set of `cooper-` skills. Cooper is a port of pstack, a Cursor plugin, rewritten in our own words and built for Capy.
 
 Also here, outside Cooper:
 
@@ -24,11 +24,11 @@ Dan uses Cooper on real repos. Dispatch was retired from this loadout. The histo
 
 ## Ground rules
 
-- Port from pstack (and Matt Pocock's skills) in our own words. No Cursor-specific config and no license file. Credits live only in `README.md`, the human-facing intro, which names pstack, Matt Pocock's skills, and T3 Code at Dan's request.
-- Cooper is built for T3 Code. Headless CLIs (`claude -p`, `codex exec`) are only a fallback.
+- Port from pstack (and Matt Pocock's skills) in our own words. No Cursor-specific config and no license file. Credits live only in `README.md`, the human-facing intro, which names pstack and Matt Pocock's skills at Dan's request.
+- Cooper is built for Capy only (2026-12-21; T3 Code before that). Headless CLIs (`claude -p`, `codex exec`) run only Eval's candidates.
 - Every cooper- skill is manual-only. Cooper reads helpers and principles by path when a step names them.
 - Explain to Dan with rendered visuals, and keep the text to what the visual doesn't say.
-- Ask Dan with the question tool (`AskUserQuestion` in Claude Code and T3), the recommended option first. The confirm option is labeled **Send it**, and Dan types "send it" to approve. Cooper's rule is **How to ask** in `skills/cooper/SKILL.md`.
+- Ask Dan with `request_decision`, the recommended option marked. The confirm option is labeled **Send it**, and Dan types "send it" to approve. Cooper's rule is **How to ask** in `skills/cooper/SKILL.md`.
 - Commit messages are short and lowercase (`add cooper-verify`, `cooper: add perf playbook`). Commit and push only when Dan asks.
 - Never print or copy secrets.
 
@@ -46,7 +46,7 @@ Do all of these together:
 
 ## Cooper's home
 
-Cooper saves grills to `~/.cooper/grills/`. Orchestrate keeps no store. Launch settings live directly at each launching step; scoped explicit user instructions may override a job. `cooper-models` upgrades those skill source declarations.
+Cooper saves grills to `grills/` in Dan's personal Capy Drive. Orchestrate keeps no store. Launch settings live directly at each launching step; scoped explicit user instructions may override a job. `cooper-models` upgrades those skill source declarations.
 
 ## Map
 
@@ -61,12 +61,12 @@ Cooper saves grills to `~/.cooper/grills/`. Orchestrate keeps no store. Launch s
 | Perf | Fix mode for one slowdown, Climb mode to push a metric over many kept-or-reverted tries. | A ready-for-review PR, babysat through CI and one AI review round, unmerged. |
 | Prototype | Throwaway sketches to settle a design call. | A pick. No PR. |
 | Open PR (sub-playbook) | The ending of Feature, Bug, Refactor, and Perf: check, commit, open ready for review, babysit. Also runs alone on request. | A ready-for-review PR. |
-| Babysit (sub-playbook) | Getting a PR merge-ready: conflicts, review threads, CI, one AI review round. Waits with T3's `watch_pull_request`. Also runs alone on request. | Merge-ready. Never merges unless told. |
-| Orchestrate | Work too big for one thread. The coordinating Cooper thread never writes code: it launches Cooper workers in their own worktrees with kickoffs that name their done evidence, runs a verifier per PR on the other model family, and keeps no store; state is what T3 and GitHub show. pstack's agentic Orchestrate, ported 2026-11-03. | Merge-ready PRs. |
+| Babysit (sub-playbook) | Getting a PR merge-ready: conflicts, review threads, CI, one AI review round. Waits for Capy's PR wakes. Also runs alone on request. | Merge-ready. Never merges unless told. |
+| Orchestrate | Work too big for one thread. The coordinating Cooper thread never writes code: it launches Cooper workers as subagents in their own checkouts with kickoffs that name their done evidence, runs a verifier per PR on the other model family, and keeps no store; state is what Capy and GitHub show. pstack's agentic Orchestrate, ported 2026-11-03. | Merge-ready PRs. |
 
 Cooper babysits every PR he opens unless told not to, and replies to human reviewers without asking. Bot threads get a fix or a dismissal and are resolved without a reply (2026-11-03).
 
-`skills/cooper/references/benchmark-checklist.md` vets every performance number. `skills/cooper/references/visuals.md` makes replies visual-first: in T3 Cooper draws most replies and every checkpoint as an HTML page (`html_preview`, then `html_render`) and keeps the text to what the picture doesn't say. Every playbook's Reply names what to **Show**.
+`skills/cooper/references/benchmark-checklist.md` vets every performance number. `skills/cooper/references/visuals.md` makes replies visual-first: Cooper draws most replies and every checkpoint with `show_visual` and keeps the text to what the picture doesn't say. Every playbook's Reply names what to **Show**.
 
 **Helpers** Cooper runs from playbook steps:
 
@@ -74,14 +74,14 @@ Cooper babysits every PR he opens unless told not to, and replies to human revie
 - `cooper-why`: why it was built that way, from every evidence source.
 - `cooper-architect`: two designers on different model families, a judge, a merged sketch.
 - `cooper-blast-radius`: what a change breaks outside its diff, with its safety fact proven by running code.
-- `cooper-grill`: settles the user's open calls before a schema, infrastructure, or other reserved change, or a one-way door; Cooper decides everything smaller (narrowed 2026-11-03). It maps the decisions as a tree, asks each round's ready questions with recommendations through the question tool, looks facts up instead of asking, and saves the result to `~/.cooper/grills/<slug>.md`. Cooper runs it as a Checkpoint in Feature, Bug, Refactor, Perf, and Orchestrate. Adapted from Matt Pocock's grilling skill.
+- `cooper-grill`: settles the user's open calls before a schema, infrastructure, or other reserved change, or a one-way door; Cooper decides everything smaller (narrowed 2026-11-03). It maps the decisions as a tree, asks each round's ready questions with recommendations through the question tool, looks facts up instead of asking, and saves the result to `grills/<slug>.md` in Drive. Cooper runs it as a Checkpoint in Feature, Bug, Refactor, Perf, and Orchestrate. Adapted from Matt Pocock's grilling skill.
 - `cooper-no-comments`: Comment Sicko, a read-only subagent on the other family, lists every comment to kill; Cooper deletes them, fixes the code each `MUST KILL` flag blames, and encodes claimed constraints as types, tests, or lint without asking. Runs first at Review whenever a diff touches comments or suppressions. Ported from pstack's `no-comments` and its Comment Sicko agent, with the Sicko read-only so a child never edits Cooper's worktree.
 - `cooper-sharpen`: rewrites a prompt so it asks for a deeper version of the task, not a bigger one, and hands back only the rewrite. Ported from pstack's `sharpen` as of 0.15.29, where it stopped doing the task itself.
 - `cooper-verify`: writes and maintains a repo's own `verify` skill (committed in that repo at `.agents/skills/verify/`, symlinked from `.claude/skills/`). Cooper uses it when driving an app and only offers to create one.
 
 **Principles**: 24 `cooper-principle-*` skills, one folder each so only the needed one loads. `skills/cooper/SKILL.md` lists them with triggers; standing rules and playbook steps cite them by short name.
 
-**`cooper-models`** inventories hardcoded model/options/provider-family declarations in the actual launching skills, checks enabled T3 instances, and upgrades approved source sites and examples together. There is no runtime model registry or YAML override layer. `skills/cooper/references/delegation.md` owns transport and live provider-instance resolution. Preserve existing model choices until the user approves an upgrade; a disabled generic provider instance is not evidence its whole family is unavailable. See `docs/hardcoded-models-validation.md`.
+**`cooper-models`** inventories the `model_id` and `reasoning_mode` declared in the actual launching skills, checks that Capy offers them, and upgrades approved source sites and examples together. There is no runtime model registry or YAML override layer. `skills/cooper/references/delegation.md` owns how subagents start. Preserve existing model choices until the user approves an upgrade. See `docs/hardcoded-models-validation.md`.
 
 **`cooper-improve`**, its own front door because it changes skills or repos, not product code:
 
@@ -154,13 +154,7 @@ PostHog posted 38 lessons from building their AI products ([thread](https://x.co
 
 ## Known gaps
 
-- The model picks came from research on 2026-10-12 (benchmarks, speed, pstack-t3's defaults). Recheck the hardcoded choices with `/cooper-models` as T3 capabilities and session evidence change; no model upgrade follows from catalog availability alone.
-- T3 issues tracked by the launch guidance; failures remain visible gates rather than reasons to switch transport:
-  - #16808: `delegate_task` fails with `parent_not_active` from a background subagent.
-  - #17548: a child's settle hook runs in the parent's worktree.
-  - #17809: background subagents stay "Running".
-  - PR #16595: an options override replaces the inherited options instead of merging with them.
-- Babysit outside T3 falls back to `gh pr checks --watch`, which blocks the session.
+- The model picks came from research on 2026-10-12 (benchmarks, speed, pstack-t3's defaults). Recheck the hardcoded choices with `$cooper-models` as models and session evidence change; no model upgrade follows from catalog availability alone.
 
 ## Porting source
 

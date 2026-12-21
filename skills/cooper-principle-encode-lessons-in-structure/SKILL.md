@@ -13,4 +13,4 @@ When a correction keeps coming back, enforce it with a mechanism, not another in
 
 Pick the strongest guard that fits. A state that can't compile beats a lint or banned API that fails CI, which beats a shared helper, which beats a runtime check.
 
-Route each correction. A one-off goes nowhere, a repo fact goes to AGENTS.md, and a recurring fix goes to a mechanism or a skill. `/cooper-improve` does this. Apply it now or file a concrete task. "I'll keep that in mind" doesn't persist.
+Route each correction. A one-off goes nowhere, a repo fact goes to AGENTS.md, and a recurring fix goes to a mechanism or a skill. `$cooper-improve` does this. Apply it now or file a concrete task. "I'll keep that in mind" doesn't persist.

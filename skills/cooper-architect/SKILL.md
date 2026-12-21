@@ -1,7 +1,7 @@
 ---
 name: cooper-architect
 disable-model-invocation: true
-description: "Design a change before writing it: types, signatures, and module map with empty bodies, plus a rationale. Cooper sketches two shapes and picks one itself; a large or contested design, or any schema or API design, runs a panel of two designers on different model families and a judge, and a schema or API design always goes to the user before it's built. Use when a change adds a service, module, or public interface, or moves ownership. Manual-only: `/cooper-architect change` in Claude Code, `$cooper-architect ...` in Codex and Capy. `cooper` runs it from Feature step 3."
+description: "Design a change before writing it: types, signatures, and module map with empty bodies, plus a rationale. Cooper sketches two shapes and picks one itself; a large or contested design, or any schema or API design, runs a panel of two designers on different model families and a judge, and a schema or API design always goes to the user before it's built. Use when a change adds a service, module, or public interface, or moves ownership. Manual-only: `$cooper-architect change`. `cooper` runs it from Feature step 3."
 ---
 
 # Architect
@@ -33,13 +33,13 @@ Write a rubric of three to six criteria for a good design on this task, shown on
 
 ## 4. Sketch
 
-Two designers at the same time. Designer A uses `claude-fable-5-2` with `{effort: xhigh}` on provider family `claudeAgent`. Designer B uses `gpt-6.2-sol` with `{reasoningEffort: xhigh}` on provider family `codex`. Start them per [launch mechanics](../cooper/references/delegation.md) with the task, the grounding path, their folder, and `references/designer-prompt.md`. Each writes a sketch and a `rationale.md` per `references/rationale-template.md`. The two must be different whole shapes.
+Two designers at the same time. Designer A uses `anthropic/claude-fable-5-2` with `reasoning_mode: "xhigh"`. Designer B uses `openai/gpt-6.2-sol` with `reasoning_mode: "xhigh"`. Start them per [launch mechanics](../cooper/references/delegation.md) with the task, the grounding path, their folder, and `references/designer-prompt.md`. Each writes a sketch and a `rationale.md` per `references/rationale-template.md`. The two must be different whole shapes.
 
 If a designer fails, keep the other sketch and report the gap. A sketch you draft yourself doesn't replace it. Retry the declared model or get the user's explicit override before calling it done.
 
 ## 5. Judge and pick
 
-Start one read-only judge using `claude-fable-5-2` with `{effort: high}` on provider family `claudeAgent`. Brief it with the task, the grounding path, the rubric, `references/design-red-flags.md`, and the two folders labeled X and Y, never by model. It returns a table of 1–5 scores per criterion for each with one line of why, the red flags in each, the base it would build on and why, and one or two things worth taking from the other.
+Start one read-only judge using `anthropic/claude-fable-5-2` with `reasoning_mode: "high"`. Brief it with the task, the grounding path, the rubric, `references/design-red-flags.md`, and the two folders labeled X and Y, never by model. It returns a table of 1–5 scores per criterion for each with one line of why, the red flags in each, the base it would build on and why, and one or two things worth taking from the other.
 
 Meanwhile, score both yourself, one criterion at a time, and check them against the red flags. Assume the next contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. If you and the judge disagree, reread both rationales. Pick the base a future maintainer could extend most easily without breaking its rules, where a change that looks right from one file is right for the whole repo and a small public surface hides the most. On a tie, pick the smaller interface or cleaner boundary.
 

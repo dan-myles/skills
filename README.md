@@ -1,6 +1,6 @@
 # Dan's loadout
 
-The skills, agents, programs, and MCP servers Dan's machines run, applied by the [loadout](https://github.com/dan-myles/loadout) CLI from `main`. Most of it is **Cooper**, an engineering workflow for [T3 Code](https://github.com/pingdotgg/t3code).
+The skills, agents, programs, and MCP servers Dan's machines run, applied by the [loadout](https://github.com/dan-myles/loadout) CLI from `main`. Most of it is **Cooper**, an engineering workflow for [Capy](https://capy.ai).
 
 Setting up a machine and where each agent gets its skills: [docs/operations.md](docs/operations.md).
 
@@ -10,7 +10,7 @@ Give Cooper a task. Get back a merge-ready PR, verified, with CI green and every
 
 ```mermaid
 flowchart TD
-    task(["/cooper task"]) --> sort{Sort}
+    task(["$cooper task"]) --> sort{Sort}
     sort -->|"build · fix · reshape · speed up"| base["Baseline"]
     base --> cp{{"Checkpoint?<br/>grill if it's your call"}}
     cp --> build["Build<br/>verify each piece"]
@@ -130,7 +130,7 @@ Name the decision, gather references, build throwaway variants in `/tmp` behind 
 - One review round: each bot's first review is answered. Cooper doesn't wait for re-reviews.
 - Bot threads get a fix or a dismissal and are resolved, without a reply. Humans get replies.
 - A fix reruns the playbook's final check before it's pushed, and that proof is posted as a PR comment.
-- Waits with T3's PR watch, not polling. Stops at merge-ready. Never merges.
+- Waits for Capy's PR wakes, not polling. Stops at merge-ready. Never merges.
 
 At merge-ready, a **verifier** on GPT-6.3 Astra, a different model family from the author, checks out each PR's head, reruns the checks and the proof, and returns pass or fail for that SHA.
 
@@ -139,7 +139,7 @@ At merge-ready, a **verifier** on GPT-6.3 Astra, a different model family from t
 <details>
 <summary><b>Orchestrate</b>: a whole program</summary>
 
-The Cooper thread coordinates and never writes code. It frames a countable done condition, takes one unit all the way through first, then runs up to four Cooper workers in their own worktrees. Each kickoff names the evidence that proves the unit done and tells the worker where to report. A verifier on the other model family checks each PR at its current head. No store: the picture is whatever T3 and GitHub show right now, the way pstack's Orchestrate works.
+The Cooper thread coordinates and never writes code. It frames a countable done condition, takes one unit all the way through first, then runs up to four Cooper workers as subagents with their own checkouts. Each kickoff names the evidence that proves the unit done and tells the worker where to report. A verifier on the other model family checks each PR at its current head. No store: the picture is whatever Capy and GitHub show right now, the way pstack's Orchestrate works.
 
 </details>
 
@@ -160,7 +160,7 @@ Every diff gets a **decision check** against what you've already decided. `coope
 ### What it feels like
 
 ```
-you:     /cooper add a weekly leaderboard to the tournaments page
+you:     $cooper add a weekly leaderboard to the tournaments page
 
 cooper:  [plan: Feature → learn → design → build → review → verify → ship]
          [file map of every new and changed file]
@@ -174,17 +174,17 @@ cooper:  [plan: Feature → learn → design → build → review → verify →
 
 | Skill | What it's for |
 |---|---|
-| `/cooper <task>` | The front door: sorts the task into a playbook and runs it. |
-| `/cooper-grill` | Settles your open calls, round by round, each with a recommended answer. |
-| `/cooper-how`, `/cooper-why` | How code works, and why it ended up that way, as interactive pages. |
-| `/cooper-architect` | Two designers on two model families, a judge, one merged design. |
-| `/cooper-blast-radius` | What a change breaks outside its diff, proven by running code. |
-| `/cooper-adversarial-review` | Adversaries on two model families try to break a change; only run-proven findings survive. |
-| `/cooper-no-comments` | Comment Sicko strips the diff's comments; the code they excused gets fixed. |
-| `/cooper-verify` | Writes a repo's own `verify` skill so Cooper can drive the real app. |
-| `/cooper-sharpen <prompt>` | Rewrites a prompt to ask for a deeper task, not a bigger one. |
-| `/cooper-models` | Reviews and upgrades the model declared at each launch step. |
-| `/cooper-improve` | Cooper learns from a session that went sideways and fixes his own skills. |
+| `$cooper <task>` | The front door: sorts the task into a playbook and runs it. |
+| `$cooper-grill` | Settles your open calls, round by round, each with a recommended answer. |
+| `$cooper-how`, `$cooper-why` | How code works, and why it ended up that way, as interactive pages. |
+| `$cooper-architect` | Two designers on two model families, a judge, one merged design. |
+| `$cooper-blast-radius` | What a change breaks outside its diff, proven by running code. |
+| `$cooper-adversarial-review` | Adversaries on two model families try to break a change; only run-proven findings survive. |
+| `$cooper-no-comments` | Comment Sicko strips the diff's comments; the code they excused gets fixed. |
+| `$cooper-verify` | Writes a repo's own `verify` skill so Cooper can drive the real app. |
+| `$cooper-sharpen <prompt>` | Rewrites a prompt to ask for a deeper task, not a bigger one. |
+| `$cooper-models` | Reviews and upgrades the model declared at each launch step. |
+| `$cooper-improve` | Cooper learns from a session that went sideways and fixes his own skills. |
 | `cooper-principle-*` | 24 short engineering principles Cooper reads when a step needs one. |
 
 ## House rules
@@ -192,7 +192,7 @@ cooper:  [plan: Feature → learn → design → build → review → verify →
 - Cooper never merges, deploys, deletes data, or force-pushes shared branches without you.
 - Everything Cooper says is backed by a run, a line of code, or flagged as a guess.
 - Comments explain why. Prototypes never ship.
-- If a session went sideways, run `/cooper-improve`.
+- If a session went sideways, run `$cooper-improve`.
 
 ## Credits
 

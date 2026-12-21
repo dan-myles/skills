@@ -1,6 +1,6 @@
 ---
 name: cooper-sharpen
-description: "Rewrite a prompt so it asks for a deeper version of the task, not a bigger one, before you send it to Cooper. Returns only the rewritten prompt and doesn't do the task. Manual-only: `/cooper-sharpen prompt` in Claude Code, `$cooper-sharpen prompt` in Codex and Capy."
+description: "Rewrite a prompt so it asks for a deeper version of the task, not a bigger one, before you send it to Cooper. Returns only the rewritten prompt and doesn't do the task. Manual-only: `$cooper-sharpen prompt`."
 disable-model-invocation: true
 ---
 

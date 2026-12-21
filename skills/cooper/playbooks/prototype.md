@@ -11,4 +11,4 @@ Speed beats polish. No quality bar, no tests, no plan to agree. Spend the care o
 5. Observe it as the user would; that is the test. Screenshot each variant and drive the interaction, or log the timing and print the output.
 6. Catch the user up per **Catch the user up first** in the skill, then present the variants, tradeoffs, and your pick. **Checkpoint:** wait for their choice. It goes to Feature for the real build, through `cooper-architect` when it needs a shape.
 
-**Reply:** the variants, the evidence (screenshots, or observed output or timing), the tradeoffs, your pick, and the scratch path. Say plainly that the prototype is throwaway. **Show:** the variants behind their switcher, inline when the harness can.
+**Reply:** the variants, the evidence (screenshots, or observed output or timing), the tradeoffs, your pick, and the scratch path. Say plainly that the prototype is throwaway. **Show:** the variants behind their switcher, inline with `show_visual` when they fit its contract, else attached.

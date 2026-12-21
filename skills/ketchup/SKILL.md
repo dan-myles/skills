@@ -1,12 +1,12 @@
 ---
 name: ketchup
-description: "Catch the user up on this chat since their last message in three short parts: one sentence, what we did, what's still to be done. Manual-only: `/ketchup` in Claude Code, `$ketchup` in Codex."
+description: "Catch the user up on this chat since their last message in three short parts: one sentence, what we did, what's still to be done. Manual-only: `$ketchup`."
 disable-model-invocation: true
 ---
 
 # Ketchup
 
-Catch the user up on this chat since the last message they wrote before `/ketchup`. Notifications, report-backs, and subagent results aren't their messages. Assume they remember that message and nothing after.
+Catch the user up on this chat since the last message they wrote before `$ketchup`. Notifications, report-backs, and subagent results aren't their messages. Assume they remember that message and nothing after.
 
 Stay read-only: don't change code, start anything, or post anything. Check the live state of every PR, run, or thread this chat touched first, so nothing is stale.
 
