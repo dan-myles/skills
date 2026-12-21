@@ -22,7 +22,7 @@ Work in the authoring checkout, found from its instructions. Never edit installe
 
 Run `rg -n 'modelSelection|reasoningEffort|effort:|provider family|claude-|gpt-' skills/ README.md PARKING_LOT.md` and follow every caller, launch example, and active doc summary for an affected role. Read each match in context so historical notes, models cited as evidence, and unrelated roles stay put. Dated validation reports never change.
 
-Tabulate every launch site: role, file and step, provider family, exact model and options, transport, and authoritative or example. Include How/Why, architect and judge, adversarial review, the per-PR verifier, comment review, verify readers, Improve eval, and Orchestrate workers and verifiers.
+Tabulate every launch site: role, file and step, provider family, exact model and options, transport, and authoritative or example. Include architect designers and judge, adversarial review, the per-PR verifier, comment review, Improve eval, and Orchestrate workers and verifiers. Steps that run on the thread's own model (the `cooper-how` explainer, wide searches, Diagnose's capture, verify's source readers) have no declaration; leave them without one.
 
 ## Check and recommend
 

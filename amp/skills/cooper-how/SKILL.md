@@ -9,7 +9,7 @@ Give an experienced engineer new to the area a mental model to start working fro
 
 ## 1. Explain
 
-If the scope is unclear, state your reading and go; the user can redirect. Start one read-only subagent that explores the code and writes the explanation in one pass, using `claude-opus-5-5` with `{effort: high}` on provider family `claudeAgent`, per [launch mechanics](../cooper/references/delegation.md), briefed with `references/explainer.md`.
+If the scope is unclear, state your reading and go; the user can redirect. Start one read-only subagent that explores the code and writes the explanation in one pass, on this thread's model and effort, per [launch mechanics](../cooper/references/delegation.md), briefed with `references/explainer.md`.
 
 Without subagents, do it yourself from the same brief.
 

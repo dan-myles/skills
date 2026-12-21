@@ -1,6 +1,8 @@
 # Starting a subagent or thread
 
-The launching step states the exact model, options, and provider family. Use them unless the user explicitly overrides this job; keep the override's source and scope. `/cooper-models` upgrades these declarations in source and isn't loaded at runtime. Home/repo model YAML files are ignored and left untouched.
+A launching step that needs a second model states the exact model, options, and provider family. Use them unless the user explicitly overrides this job; keep the override's source and scope. `/cooper-models` upgrades these declarations in source and isn't loaded at runtime. Home/repo model YAML files are ignored and left untouched.
+
+A step that states no model runs on this thread's own model and effort: in T3 the harness's native subagent tool, or `delegate_task` with this thread's own selection. Never pick one for it.
 
 In Capy, follow **In Capy** below and skip the T3 sections. Everywhere else, the T3 sections apply.
 
@@ -41,7 +43,7 @@ A running thread keeps its own model selection; changing a declaration doesn't c
 
 ## In Capy
 
-A declared launch is a Capy subagent: `tools.subagent.create` with `start`, one task per child. The declaration is the routing rule, so always pass `start.model`; never let a declared child inherit the thread's model.
+A declared launch is a Capy subagent: `tools.subagent.create` with `start`, one task per child. A declared launch always passes `start.model`, since the declaration is the routing rule. A step that states no model omits `start.model`, so the child runs on this thread's model.
 
 - **Model.** `model_id` is the provider prefix plus the declared model: family `claudeAgent` → `anthropic/<model>` (`anthropic/claude-opus-5-5`), family `codex` → `openai/<model>` (`openai/gpt-6-astra`). `reasoning_mode` takes the declared `effort` or `reasoningEffort` value as is. An id Capy refuses is a gate: say so and stop, per the rules above. Never swap in a nearby model.
 - **Checkout.** Read-only work with no checkout of its own (the `cooper-how` explainer, a judge, Comment Sicko) uses `machine: "shared"`. Anything the T3 sections give its own worktree uses `machine: "device"` on a paired device, a sibling worktree on the same disk where absolute paths and `/tmp` files resolve. In a cloud thread it uses `machine: "fresh"`. A fresh machine sees only what's pushed, so push a scratch branch (never the PR branch) or pass files with `transfer_files` first, and name paths on its machine in the brief.

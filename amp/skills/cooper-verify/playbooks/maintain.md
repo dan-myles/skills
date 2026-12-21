@@ -3,7 +3,7 @@
 Keep the repo's verify skill (`verify`, `verify-<app>`, or an older `cooper-verify-<app>`) true to the app, keeping its name and paths. Cover every feature from source and drive each live at least once. Edit only the skill's folder: `SKILL.md`, `features/`, and its scripts.
 
 1. **Check the index.** Read `features/README.md` and list the folder. Fix missing, extra, duplicate, or dead entries.
-2. **Read the source.** Start one read-only subagent per feature file, all at once, using `claude-opus-5-5` with `{effort: high}` on provider family `claudeAgent`, per [launch mechanics](../../cooper/references/delegation.md). Each returns a summary, source entry points, drift from the map with `file:line` (or "none"), and one recipe to drive it. They never drive the app or edit files.
+2. **Read the source.** Start one read-only subagent per feature file, all at once, on this thread's model, per [launch mechanics](../../cooper/references/delegation.md). Each returns a summary, source entry points, drift from the map with `file:line` (or "none"), and one recipe to drive it. They never drive the app or edit files.
 3. **Reconcile.** Every feature file got a summary. Merge recipes that share an app state. Spot-check cited drift; don't re-prove clean results. Add surfaces from recent commits that the map lacks, only with a concrete source path.
 4. **Drive it live,** even when the source looked clean. Follow the skill's Launch: one long-lived instance driven in order for a server or UI, a fresh session per drive for a short-lived CLI.
    - Run doctor before the first drive, on every fresh session, and after any failed drive. When doctor can't see the problem (a stuck UI on a healthy process), reset or relaunch.

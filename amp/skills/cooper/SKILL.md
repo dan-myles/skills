@@ -122,7 +122,7 @@ Default to deciding. If the request, issue, or code answers a question, don't as
 
 ## Subagents
 
-You write all the code in this thread; no subagent builds. Subagents run only where a step declares one (a second model's design, review, or verdict) and for noisy work like wide searches and big traces (`guard-the-context-window`), which runs read-only using `claude-opus-5-5` with `{effort: high}` on provider family `claudeAgent`. No subagent inherits this thread's model. Briefs and output follow [launch mechanics](references/delegation.md); summarize output in your own words. Before Review, read your own diff cold.
+You write all the code in this thread; no subagent builds. Subagents run only where a step declares one (a second model's design, review, or verdict) and for noisy work like wide searches and big traces (`guard-the-context-window`). A step that names a model gets exactly that model; every other subagent runs on this thread's own model and effort, never an override. Briefs and output follow [launch mechanics](references/delegation.md); summarize output in your own words. Before Review, read your own diff cold.
 
 ## Long-running commands
 
