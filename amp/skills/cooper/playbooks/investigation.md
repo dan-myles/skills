@@ -30,7 +30,7 @@ Pick one mode, say which, and put only its steps on the todo list.
 Work from a real capture, never a theory from source.
 
 1. **Get the capture.** Live: record it where it happens (CPU profile for a spin, heap snapshot for a leak, trace for a glitch or slow path). Handed over: identify the format and treat it as fixed. Don't rerun it.
-2. **Make it queryable.** In a subagent, per `guard-the-context-window`, load it and dump it into something like sqlite, one row per sample, frame, or node. Bring back only the reduced finding.
+2. **Make it queryable.** In a subagent using `claude-opus-5-5` with `{effort: high}` on provider family `claudeAgent`, per `guard-the-context-window`, load it and dump it into something like sqlite, one row per sample, frame, or node. Bring back only the reduced finding.
 3. **Narrow to the cause.**
    - Slow or spinning: the frames holding the most time, down the call tree to the hot path.
    - Leak: the retainer chain to a GC root.

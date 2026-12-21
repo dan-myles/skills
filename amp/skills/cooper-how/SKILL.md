@@ -7,20 +7,12 @@ description: "Explain how part of a codebase works: subsystem architecture, runt
 
 Give an experienced engineer new to the area a mental model to start working from, not a line-by-line tour.
 
-## 1. Size the question
+## 1. Explain
 
-If the scope is unclear, state your reading and go. One module, utility, or function is small: go to step 3. A subsystem across files or services, a cross-cutting feature, or a whole-system overview is large: go to step 2. When unsure, treat it as small.
+If the scope is unclear, state your reading and go; the user can redirect. Start one read-only subagent that explores the code and writes the explanation in one pass, using `claude-opus-5-5` with `{effort: high}` on provider family `claudeAgent`, per [launch mechanics](../cooper/references/delegation.md), briefed with `references/explainer.md`.
 
-## 2. Explore in parallel (large questions)
+Without subagents, do it yourself from the same brief.
 
-Split the question into two to four non-overlapping angles, such as entry points, data model, outbound integrations, and failure handling. Start one read-only explorer subagent per angle, all at once, using `claude-opus-5-5` with `{effort: high}` on provider family `claudeAgent`, briefed with `references/explorer.md` and its angle, per [launch mechanics](../cooper/references/delegation.md).
+## 2. Present
 
-## 3. Explain
-
-Start one read-only explainer subagent using `claude-opus-5-5` with `{effort: high}` on provider family `claudeAgent`, briefed with `references/explainer.md` plus every explorer's findings for a large question.
-
-Without subagents, do both roles yourself: gather facts, then write.
-
-## 4. Present
-
-Hand the user the explainer's answer, tightened or with conversation context added, substance kept. Sections, dropping any that don't apply: Overview, Key concepts, How it works, Where things live, Gotchas. Present it with diagrams per `../cooper/references/visuals.md`, never as text alone: How it works as a flow with `file:line` on each step, and Where things live as a map. Keep the rest short.
+Hand the user the explainer's answer. Light edits for clarity or conversation context are fine; don't rewrite its substance. Sections, dropping any that don't apply: Overview, Key concepts, How it works, Where things live, Gotchas. Present it with diagrams per `../cooper/references/visuals.md`, never as text alone: How it works as a flow with `file:line` on each step, and Where things live as a map. Keep the rest short.

@@ -1,6 +1,6 @@
 # Explainer brief
 
-Fill in the placeholders and send the text below as the explainer's prompt. For a small question, drop the "Explorer findings" section and tell the explainer to explore the code itself first.
+Fill in the placeholder and send the text below as the explainer's prompt.
 
 ---
 
@@ -10,13 +10,9 @@ You're explaining part of a codebase to an experienced engineer who hasn't worke
 
 > {QUESTION}
 
-## Explorer findings
-
-{FINDINGS}
-
 ## What to do
 
-Merge the explorers' overlapping notes into one picture. Where they disagree, read the code and settle it. Read code to confirm details or fill holes, not to redo the exploration. Carry their open questions through to the reader.
+Explore the code yourself, then write. Follow the question from its entry points through the data it touches, the services it calls, and how it fails, reading each file the answer rests on. Cite `file:line` for every claim, and mark anything you inferred rather than read. Say what you couldn't find.
 
 ## Shape of the answer
 

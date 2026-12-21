@@ -24,7 +24,7 @@ List every decision the plan needs and what each waits on. The **frontier** is e
 
 ## Facts are yours
 
-Never ask what the code, repo, tracker, or a quick run can answer. Use `cooper-how` explorers with the explicit selection in [How](../cooper-how/SKILL.md) for code, plain commands for the rest, and a prototype per `../cooper/playbooks/prototype.md` when a quick sketch would settle it. Only questions that depend on a lookup wait for it.
+Never ask what the code, repo, tracker, or a quick run can answer. Use a `cooper-how` explainer on the model [How](../cooper-how/SKILL.md) names for code, plain commands for the rest, and a prototype per `../cooper/playbooks/prototype.md` when a quick sketch would settle it. Only questions that depend on a lookup wait for it.
 
 ## Rounds
 

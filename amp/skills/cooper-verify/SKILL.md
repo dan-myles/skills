@@ -24,6 +24,6 @@ Each repo keeps its own scripted proof of behavior on the surface a user touches
 - Never edit product code here. When the app doesn't match the map, fix the map or report the broken app to the user, outside this change.
 - Drive only instances this run started. Kill them by PID or session, never by process name.
 - Evidence survives cleanup. Check it's still at its named location after teardown.
-- Subagents run on your own model and never drive the app.
+- Subagents run on the model their step names and never drive the app.
 - Follow the repo's AGENTS.md for branches, commits, and PRs.
 - Show replies per `../cooper/references/visuals.md`, with short text around them. Ask per **How to ask** in `../cooper/SKILL.md`.
