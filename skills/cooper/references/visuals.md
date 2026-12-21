@@ -84,7 +84,7 @@ src/
 
 When a step checks behavior on the real app (Feature's check, Bug's rerun, Refactor's proof nothing changed), show the proof:
 
-- Before and after screenshots side by side for each touched screen and state, through the repo's `verify` skill when it has one, else the harness's browser and preview tools. Reference them by absolute path; T3 inlines them.
+- Before and after screenshots side by side for each touched screen and state, through the repo's `verify` skill when it has one, else the harness's browser and preview tools. Reference them by absolute path; T3 inlines them. In Capy, attach each with `files` on the reply and place it with `![caption](<path>)`.
 - A flow as a strip of screenshots, one per step, captioned with the action.
 - A recording when motion matters, made with the harness's recording tools and linked under the strip.
 - A CLI or API as the command and its output, before and after.
@@ -96,7 +96,7 @@ A PR gets the same gallery per **Proof** in `../playbooks/open-pr.md`. Upload on
 
 ## Activity board: what's running
 
-When the user asks what Cooper threads are doing ("what are my coopers doing", "status"), draw a board from real state, never memory, using `t3_thread_list`, `t3_thread_read`, and `gh pr view` for each PR:
+When the user asks what Cooper threads are doing ("what are my coopers doing", "status"), draw a board from real state, never memory, using `t3_thread_list`, `t3_thread_read`, and `gh pr view` for each PR (in Capy, `tools.subagent.list`, `tools.thread.list`, and `tools.pr.getOverview`):
 
 - a row per launched thread: title, playbook step, PR and checks, last activity
 - a timeline of the last few hours, a lane per thread, with launches, reports, PR events, and settlements marked
@@ -132,7 +132,16 @@ Use script to keep a page small and explorable: tabs for before and after or eac
 3. Use only T3's theme variables for color: `--foreground`, `--muted-foreground`, `--border`, `--primary`, `--muted`, `--card`, `--radius`. No page background, outer card, or banner title; fluid width; fixed pixel heights for charts, never viewport heights.
 4. Check the populated page with `html_preview` and fix what's off, then show it with `html_render` before the reply text.
 
-## Outside T3
+## Building it in Capy
+
+Read the `show-visual` skill before the first visual of the session; its contract (frame, components, theme colors, no outside network beyond what it allows) replaces T3's rules in steps 1 to 4 above.
+
+1. Recaps, plans, checkpoint catch-ups, file maps, and status grids go inline with `show_visual`, before the reply text. It takes a body fragment, not a whole document, so port `file-map.html` and `cadence-example.html` to fragments instead of loading them as pages.
+2. Flowcharts, sequence, and state diagrams that need no interaction go in a ```` ```mermaid ```` fence in the reply, which Capy renders.
+3. A page the user keeps or shares (Investigation's answer, a `cooper-how` or `cooper-why` page) is one self-contained HTML file built per the `make-a-page` skill and attached with `files` on the reply.
+4. If `show_visual` rejects the fragment, fix what it names and call it again. Never claim a render that failed.
+
+## Outside T3 and Capy
 
 Use Mermaid blocks or small ASCII diagrams, and Markdown tables for comparisons. End-of-work replies also follow the fallback in **Required end-of-work recap**.
 
@@ -140,5 +149,5 @@ Use Mermaid blocks or small ASCII diagrams, and Markdown tables for comparisons.
 
 - Open with the result in one line.
 - Then only what the picture doesn't carry: the decision needed, a caveat, verification still needed, the next step. Five short lines or fewer. Don't describe the picture.
-- Keep clickable things in text: PR links, `file:line`, paths, and `[thread title](t3-thread://v1/<exact-threadId>)` beside every review-ready PR or stack, per **Review handoffs** in `../SKILL.md`. A label inside a diagram doesn't replace the link.
+- Keep clickable things in text: PR links, `file:line`, paths, and `[thread title](t3-thread://v1/<exact-threadId>)` beside every review-ready PR or stack (in Capy, the plain thread code or `Subagent N`, which Capy links), per **Review handoffs** in `../SKILL.md`. A label inside a diagram doesn't replace the link.
 - Ask with the question tool right after the picture, per **How to ask** in `../SKILL.md`.

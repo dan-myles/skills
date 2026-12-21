@@ -1,7 +1,7 @@
 ---
 name: cooper-adversarial-review
 disable-model-invocation: true
-description: "Adversarial review of a change or design by adversaries on different models, Claude and GPT with explicit launch settings below. Each tries to break it and must prove every finding with a run; Cooper reruns each one and keeps only what reproduces and breaks the intent. Never applies fixes. Use for 'adversarial review', 'interrogate', 'tear this apart', 'stress test this', or a contested change. Manual-only: `/cooper-adversarial-review [diff or files]` in Claude Code, `$cooper-adversarial-review ...` in Codex. `cooper` runs it from its Review step when the change is contested."
+description: "Adversarial review of a change or design by adversaries on different models, Claude and GPT with explicit launch settings below. Each tries to break it and must prove every finding with a run; Cooper reruns each one and keeps only what reproduces and breaks the intent. Never applies fixes. Use for 'adversarial review', 'interrogate', 'tear this apart', 'stress test this', or a contested change. Manual-only: `/cooper-adversarial-review [diff or files]` in Claude Code, `$cooper-adversarial-review ...` in Codex and Capy. `cooper` runs it from its Review step when the change is contested."
 ---
 
 # Adversarial review
@@ -18,7 +18,7 @@ Adversaries try to break a change or a design. A finding survives only when a ru
 
 ## 2. Fan out
 
-Start two adversaries at once per [launch mechanics](../cooper/references/delegation.md), each with `delegate_task` in its own T3-managed worktree (`isolation: "worktree"`). Adversary A uses `claude-opus-5-5` with `{effort: xhigh}` on provider family `claudeAgent`. Adversary B uses `gpt-6.1-sol` with `{reasoningEffort: xhigh}` on provider family `codex`. Give both the same filled [adversary prompt](references/adversary-prompt.md) with absolute paths. Keep the two-model panel unless the user explicitly changes it.
+Start two adversaries at once per [launch mechanics](../cooper/references/delegation.md), each in its own isolated checkout: `delegate_task` with `isolation: "worktree"` in T3, a `device` or `fresh` subagent in Capy. Adversary A uses `claude-opus-5-5` with `{effort: xhigh}` on provider family `claudeAgent`. Adversary B uses `gpt-6.1-sol` with `{reasoningEffort: xhigh}` on provider family `codex`. Give both the same filled [adversary prompt](references/adversary-prompt.md) with absolute paths. Keep the two-model panel unless the user explicitly changes it.
 
 If an adversary fails, keep the survivor's evidence and report the gap. Without the user's explicit override, don't substitute a model or call the review complete.
 

@@ -1,7 +1,7 @@
 ---
 name: cooper-architect
 disable-model-invocation: true
-description: "Design a change before writing it: types, signatures, and module map with empty bodies, plus a rationale. Cooper sketches two shapes and picks one itself; a large or contested design, or any schema or API design, runs a panel of two designers on different model families and a judge, and a schema or API design always goes to the user before it's built. Use when a change adds a service, module, or public interface, or moves ownership. Manual-only: `/cooper-architect change` in Claude Code, `$cooper-architect ...` in Codex. `cooper` runs it from Feature step 3."
+description: "Design a change before writing it: types, signatures, and module map with empty bodies, plus a rationale. Cooper sketches two shapes and picks one itself; a large or contested design, or any schema or API design, runs a panel of two designers on different model families and a judge, and a schema or API design always goes to the user before it's built. Use when a change adds a service, module, or public interface, or moves ownership. Manual-only: `/cooper-architect change` in Claude Code, `$cooper-architect ...` in Codex and Capy. `cooper` runs it from Feature step 3."
 ---
 
 # Architect

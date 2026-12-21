@@ -46,4 +46,4 @@ One change, one measurement, keep or revert. Never stack untested changes.
 
 **Reply:** metric and target, baseline to final with percent change, tries kept and reverted, each kept change in one line, the `decision.tsv` path, and your next idea. **Show:** the metric across tries against the target, kept and reverted marked.
 
-**End-of-work reply:** the [required interactive recap](../references/visuals.md#required-end-of-work-recap) (`html_preview`, then `html_render`) first, then short caveats and links, including when this ends in a PR or babysit handoff.
+**End-of-work reply:** the [required interactive recap](../references/visuals.md#required-end-of-work-recap) (in T3, `html_preview` then `html_render`; in Capy, `show_visual`) first, then short caveats and links, including when this ends in a PR or babysit handoff.

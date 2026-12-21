@@ -19,4 +19,4 @@ If the cleanup turns up a bug or missing feature, note it, finish the refactor a
 
 **Reply:** the structure that changed, the pin and proof behavior held, the layers or state removed, what you reverted, anything split out, and the branch. **Show:** before-and-after file maps badging what was deleted, moved, and added.
 
-**End-of-work reply:** follow the [required interactive recap](../references/visuals.md#required-end-of-work-recap) (`html_preview`, then `html_render`), including when this ends in a PR or babysit handoff.
+**End-of-work reply:** follow the [required interactive recap](../references/visuals.md#required-end-of-work-recap) (in T3, `html_preview` then `html_render`; in Capy, `show_visual`), including when this ends in a PR or babysit handoff.

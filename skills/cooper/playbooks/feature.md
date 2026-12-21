@@ -13,4 +13,4 @@ The design and the code are yours.
 
 **Reply:** what you built and for whom, your choices and why, the evidence it works, the branch, and anything undecided. **Show:** the badged file map of what changed, plus a table when you weighed options.
 
-**End-of-work reply:** follow the [required interactive recap](../references/visuals.md#required-end-of-work-recap) (`html_preview`, then `html_render`), including when this ends in a PR or babysit handoff.
+**End-of-work reply:** follow the [required interactive recap](../references/visuals.md#required-end-of-work-recap) (in T3, `html_preview` then `html_render`; in Capy, `show_visual`), including when this ends in a PR or babysit handoff.

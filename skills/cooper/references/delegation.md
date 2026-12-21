@@ -2,6 +2,8 @@
 
 The launching step states the exact model, options, and provider family. Use them unless the user explicitly overrides this job; keep the override's source and scope. `/cooper-models` upgrades these declarations in source and isn't loaded at runtime. Home/repo model YAML files are ignored and left untouched.
 
+In Capy, follow **In Capy** below and skip the T3 sections. Everywhere else, the T3 sections apply.
+
 ## Resolve the live provider instance
 
 Call `orchestrator_capabilities` once per thread before the first `delegate_task` or `t3_thread_launch`, and again only after an error or a user-named provider change. Tools may load late, so try the real tool once before calling it unavailable.
@@ -37,9 +39,21 @@ Launch top-level worker threads with `t3_thread_launch` only when the user or Or
 
 A running thread keeps its own model selection; changing a declaration doesn't change it.
 
+## In Capy
+
+A declared launch is a Capy subagent: `tools.subagent.create` with `start`, one task per child. The declaration is the routing rule, so always pass `start.model`; never let a declared child inherit the thread's model.
+
+- **Model.** `model_id` is the provider prefix plus the declared model: family `claudeAgent` → `anthropic/<model>` (`anthropic/claude-opus-5-5`), family `codex` → `openai/<model>` (`openai/gpt-6-astra`). `reasoning_mode` takes the declared `effort` or `reasoningEffort` value as is. An id Capy refuses is a gate: say so and stop, per the rules above. Never swap in a nearby model.
+- **Checkout.** Read-only work with no checkout of its own (explorers, a judge, Comment Sicko) uses `machine: "shared"`. Anything the T3 sections give its own worktree uses `machine: "device"` on a paired device, a sibling worktree on the same disk where absolute paths and `/tmp` files resolve. In a cloud thread it uses `machine: "fresh"`. A fresh machine sees only what's pushed, so push a scratch branch (never the PR branch) or pass files with `transfer_files` first, and name paths on its machine in the brief.
+- **Brief.** The `prompt` is the T3 `task`: standalone, absolute paths, scope, acceptance, the user's decisions, the output location, and the worker rules above. Name it read-only when it is.
+- **Waiting.** A subagent's completion wakes this thread. End the turn, or keep working and `wait` on its `sub:` id; never poll it or message it for status. Stop a replaced child with `tools.subagent.stop`. A new review or re-check is a new subagent with the brief, findings, and changes.
+- **Workers** (Orchestrate) are subagents too, each on its own `fresh` or `device` machine, opening its PR itself. Capy routes that PR's CI and review wakes to the worker.
+
+Report the actual `model` and `machine` the start returned.
+
 ## Headless execution
 
-When T3 tools are absent and the user's scope permits headless work, or an invoked playbook requires isolated headless sandbox runs (Cooper Improve Eval), use the exact declared model and effort with the provider's CLI. Never take this path after a T3 launch error or unavailable provider without the user's instruction.
+When T3 tools are absent outside Capy and the user's scope permits headless work, or an invoked playbook requires isolated headless sandbox runs (Cooper Improve Eval), use the exact declared model and effort with the provider's CLI. Never take this path after a T3 launch error or unavailable provider without the user's instruction.
 
 - Codex: `codex exec -m <model> -c model_reasoning_effort=<reasoningEffort> -s read-only -C <repo> --ephemeral -o <out.md> - < <prompt.md>`. A writing run uses `-s workspace-write` in its authorized folder.
 - Claude: `claude -p --model <model> --effort <effort> --disallowedTools "Edit,Write,NotebookEdit" < <prompt.md> > <out.md>`. Drop the restriction only for an authorized writing run.

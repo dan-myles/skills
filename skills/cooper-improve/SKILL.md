@@ -1,7 +1,7 @@
 ---
 name: cooper-improve
 disable-model-invocation: true
-description: "Improve Cooper from real sessions. Reflect reads a finished session and proposes edits to the cooper- skills or the repo's AGENTS.md. Eval tests a skill change blind before you keep it. Models recommends model changes when a subagent fell short. Correct finds mistakes agents keep repeating in a repo and makes them impossible with architecture, types, lints, or tests. Nothing changes without approval. Manual-only: `/cooper-improve [reflect|eval|models|correct] [session, change, or repo]` in Claude Code, `$cooper-improve ...` in Codex."
+description: "Improve Cooper from real sessions. Reflect reads a finished session and proposes edits to the cooper- skills or the repo's AGENTS.md. Eval tests a skill change blind before you keep it. Models recommends model changes when a subagent fell short. Correct finds mistakes agents keep repeating in a repo and makes them impossible with architecture, types, lints, or tests. Nothing changes without approval. Manual-only: `/cooper-improve [reflect|eval|models|correct] [session, change, or repo]` in Claude Code, `$cooper-improve ...` in Codex and Capy."
 ---
 
 # Cooper Improve

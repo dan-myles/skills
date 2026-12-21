@@ -2,13 +2,21 @@
 version = 1
 
 [agents]
-enabled = ["claude", "codex"]
+enabled = ["claude", "codex", "capy"]
+
+# Capy reads skills from Drive, not a home folder. The desktop app syncs this folder to Dan's
+# personal Capy Drive, so every Capy thread sees it. Only Macs run the desktop app.
+[agents.custom.capy]
+evidence = "https://docs.capy.ai/skills"
+skills = { macos = "~/.capy/drive/user-dan-myles/skills" }
 
 [mcp.executor]
 url = "https://mcp.executor.sh/mcp"
+agents = ["claude", "codex"]
 
 [mcp.executor-work]
 url = "https://mcp.executor.sh/mcp"
+agents = ["claude", "codex"]
 
 # Computer use: lets agents see and operate desktop apps. On macOS the official cask puts
 # CuaDriver.app in /Applications, where its Accessibility and Screen Recording grants stick, and
@@ -22,6 +30,7 @@ github = { repo = "trycua/cua", tag = "cua-driver-rs-v*", prerelease = true, bin
 [mcp.cua-driver]
 command = "cua-driver"
 args = ["mcp"]
+agents = ["claude", "codex"]
 
 [programs.zsh]
 apt = "zsh"
@@ -35,14 +44,17 @@ source = "files/zsh/zshrc"
 target = "~/.zshrc"
 when = { os = ["macos", "linux"] }
 
+# ketchup and unslop already live in the GameStock org Drive for Capy.
 [skills.ketchup]
 source = "skills/ketchup"
+agents = ["claude", "codex"]
 
 [skills.personal-taste]
 source = "skills/personal-taste"
 
 [skills.unslop]
 source = "skills/unslop"
+agents = ["claude", "codex"]
 
 [skills.personal-messaging]
 source = "skills/personal-messaging"

@@ -10,4 +10,4 @@ Answer from the record, not the code. Read the commits and PR discussions that i
 
 Cite what the authors wrote. Mark your own inferences as inferences, and say what the record doesn't answer.
 
-In T3, present it as a rendered HTML page per `../cooper/references/visuals.md`: a timeline of the decisions with the evidence behind each. When the question leads into changing the code, end with **Keep**, **Change**, **Avoid**, **Risk**.
+In T3 or Capy, present it as a rendered HTML page per `../cooper/references/visuals.md`: a timeline of the decisions with the evidence behind each. When the question leads into changing the code, end with **Keep**, **Change**, **Avoid**, **Risk**.

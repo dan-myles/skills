@@ -26,7 +26,7 @@ Tabulate every launch site: role, file and step, provider family, exact model an
 
 ## Check and recommend
 
-Use the thread's capability result, calling `orchestrator_capabilities` before the first `delegate_task` or `t3_thread_launch` if not yet read, and again only after an error or a user-named provider change. Resolve instances per [live provider resolution](../cooper/references/delegation.md). A disabled instance isn't an unavailable family or model. Check exact options and launch capability. Instance IDs are account-specific observations, never shared defaults. Don't start test workers to inventory.
+Use the thread's capability result, calling `orchestrator_capabilities` before the first `delegate_task` or `t3_thread_launch` if not yet read, and again only after an error or a user-named provider change. Resolve instances per [live provider resolution](../cooper/references/delegation.md). A disabled instance isn't an unavailable family or model. Check exact options and launch capability. Instance IDs are account-specific observations, never shared defaults. In Capy, check each model's `anthropic/` or `openai/` id against the `capy-docs` models page instead. Don't start test workers to inventory.
 
 Flag unavailable models or settings, declaration/example drift, lost Claude/GPT diversity, and verifiers on their workers' family. The per-PR verifier and one adversary must differ from Cooper's family, and eval candidates must cover the models Cooper runs. A same-family override doesn't satisfy a second-family gate. Keep job scope, approval rules, panel counts, ordering, and read-only restrictions unless the user changes them.
 

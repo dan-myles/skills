@@ -24,4 +24,4 @@ Without subagents, do both roles yourself: gather facts, then write.
 
 ## 4. Present
 
-Hand the user the explainer's answer, tightened or with conversation context added, substance kept. Sections, dropping any that don't apply: Overview, Key concepts, How it works, Where things live, Gotchas. In T3, present it as a rendered HTML page per `../cooper/references/visuals.md`, never as text alone: How it works as a flow with `file:line` on each step, and Where things live as a map. Keep the rest short.
+Hand the user the explainer's answer, tightened or with conversation context added, substance kept. Sections, dropping any that don't apply: Overview, Key concepts, How it works, Where things live, Gotchas. In T3 or Capy, present it as a rendered HTML page per `../cooper/references/visuals.md`, never as text alone: How it works as a flow with `file:line` on each step, and Where things live as a map. Keep the rest short.

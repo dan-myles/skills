@@ -2,7 +2,7 @@
 
 Change a repo so its agents can't repeat the same mistakes. Assume each agent sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Work on a branch in the target repo and follow its AGENTS.md.
 
-1. **Collect mistakes** from recent commits and reverts, PR review comments (`gh pr view <n> --comments`), AGENTS.md and CLAUDE.md rule tables, workaround comments, this repo's own agent sessions (Claude Code's `~/.claude/projects/<slug>/`, Codex sessions whose `cwd` is this repo), and Reflect Backlog rows the user passes in.
+1. **Collect mistakes** from recent commits and reverts, PR review comments (`gh pr view <n> --comments`), AGENTS.md and CLAUDE.md rule tables, workaround comments, this repo's own agent sessions (Claude Code's `~/.claude/projects/<slug>/`, Codex sessions whose `cwd` is this repo, Capy threads on this repo via `tools.thread.list`), and Reflect Backlog rows the user passes in.
 2. **Group them into classes.** A class needs at least two cited instances.
 3. **Pick the highest level that works** for each class, per `../cooper-principle-encode-lessons-in-structure/SKILL.md`.
    1. **Architecture removes it.** One owner per piece of state, one supported way per task, internals hidden so the wrong import fails, one source of truth instead of hand-synced lists, old ways and dead code deleted.

@@ -5,6 +5,7 @@ Turn one session into approved edits. Do it yourself, with no subagents.
 1. Find the transcript: the current session unless the user names another.
    - **Claude Code.** `~/.claude/projects/<slug>/<session-id>.jsonl`, where the slug is the working directory's absolute path with every `/` and `.` turned into `-`. Subagent transcripts sit in `<session-id>/subagents/`.
    - **Codex.** `~/.codex/sessions/<yyyy>/<mm>/<dd>/rollout-*.jsonl`. The first line's `payload.cwd` names the working directory.
+   - **Capy.** `tools.thread.get` with `transcript` on the thread code; its subagents via `tools.subagent.list` and `tools.subagent.get`.
    - Confirm the first user message is the session's opening request.
    - If the current session has no work yet, take the newest earlier transcript for this directory and name it at the top of the reply.
    - If nothing matches, write a digest: the task, what was done, every user correction, and what went wrong.

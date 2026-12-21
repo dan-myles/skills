@@ -2,7 +2,7 @@
 
 The answer is yours. Change nothing: no edits, commits, or PRs. If the code needs to change, say so and stop. The user picks Bug, Perf, or Feature next.
 
-**The answer is a page.** In T3, lead with a rendered HTML page per `references/visuals.md` (`html_preview`, then `html_render`), then a few lines of text. Outside T3, use Mermaid and tables in the reply. A text-only answer fails. Pick from:
+**The answer is a page.** In T3, lead with a rendered HTML page per `references/visuals.md` (`html_preview`, then `html_render`), then a few lines of text. In Capy, attach the page per **Building it in Capy** in `references/visuals.md`, with the flow inline through `show_visual`. Elsewhere, use Mermaid and tables in the reply. A text-only answer fails. Pick from:
 
 - the flow as a Mermaid diagram, `file:line` on every node, with a step-through the user clicks one step at a time
 - a file map of the area
@@ -21,7 +21,7 @@ Pick one mode, say which, and put only its steps on the todo list.
 1. Run `cooper-how` on the area, and `cooper-why` on the target for a "why" question.
 2. Lay out the answer in `cooper-how`'s sections with `cooper-why`'s cited findings, inferences marked. For a choice, recommend one. Apply `explain-the-number` to any measured number it rests on.
 3. Run something for each claim the conclusion depends on (a request, test, script, log line, or the app) and put the output on the page beside it. Mark what you couldn't run as read from code.
-4. Build the page, check it with `html_preview`, and publish it with `html_render`. Write the few lines it doesn't say, and run `unslop` on them.
+4. Build the page, check it with `html_preview`, and publish it with `html_render` (in Capy, attach it and show the flow with `show_visual`). Write the few lines it doesn't say, and run `unslop` on them.
 
 **Reply:** the answer, each claim tied to code, history, or a run, or flagged as a guess. On "are we sure?", give your honest call and challenge a wrong premise. **Show:** the page: the flow with a step-through, file map, and key ideas, plus the timeline or comparison when asked.
 

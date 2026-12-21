@@ -13,4 +13,4 @@ The fix is yours. Ship only lines that answer something you saw at runtime. Hunc
 
 **Reply:** what went wrong, the cause and its evidence, the fix, how you checked it, the repro output before and after copied exactly, and the branch. **Show:** the failure path with where it broke, the repro before and after, and the file map of what changed.
 
-**End-of-work reply:** the [required interactive recap](../references/visuals.md#required-end-of-work-recap) (`html_preview`, then `html_render`) first, then short caveats and links, including when this ends in a PR or babysit handoff.
+**End-of-work reply:** the [required interactive recap](../references/visuals.md#required-end-of-work-recap) (in T3, `html_preview` then `html_render`; in Capy, `show_visual`) first, then short caveats and links, including when this ends in a PR or babysit handoff.

@@ -1,7 +1,7 @@
 ---
 name: cooper-no-comments
 disable-model-invocation: true
-description: "Strip comments from a diff before review. Starts Comment Sicko, a fresh reviewer that wants every comment dead, then deletes what it condemns, fixes the code its flags blame, and turns claimed constraints into types, tests, or lint. Manual-only: `/cooper-no-comments [diff, PR, or files]` in Claude Code, `$cooper-no-comments ...` in Codex. `cooper` runs it at Review."
+description: "Strip comments from a diff before review. Starts Comment Sicko, a fresh reviewer that wants every comment dead, then deletes what it condemns, fixes the code its flags blame, and turns claimed constraints into types, tests, or lint. Manual-only: `/cooper-no-comments [diff, PR, or files]` in Claude Code, `$cooper-no-comments ...` in Codex and Capy. `cooper` runs it at Review."
 ---
 
 # No comments
@@ -24,7 +24,7 @@ The files or diff the caller names, else the current branch's diff against its b
 4. **Fix what the flags blame.** Trivial fixes go straight in (delete a dead path, drop a parameter, call the real API). When a fix needs a new shape, run `cooper-architect` once for all accepted flags, then build its sketch. Fix the cause and remove the workaround; never add a guard that hides the symptom (`fix-root-causes`). If the real fix is out of scope, land the smallest in-scope fix and report the rest as open.
 5. **Encode constraints.** Encode each real claimed constraint the cheapest in-scope way (type, runtime check, test, lint rule), then delete the comment. Don't ask. If it needs out-of-scope work, delete the comment anyway and report the constraint as open with a sketch. Keeps about things we can't change stay.
 6. **Check.** Run the repo's format, lint, type, and test commands.
-7. **Report** in one short block: comments deleted, keeps with reasons, `MUST KILL` fixes, constraints encoded and how, reruns and rejected verdicts, anything open. In T3, show it per `../cooper/references/visuals.md`: a file map with each file's kill count, and a before/after of the biggest fix.
+7. **Report** in one short block: comments deleted, keeps with reasons, `MUST KILL` fixes, constraints encoded and how, reruns and rejected verdicts, anything open. In T3 or Capy, show it per `../cooper/references/visuals.md`: a file map with each file's kill count, and a before/after of the biggest fix.
 
 ## Without subagents
 

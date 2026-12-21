@@ -25,10 +25,11 @@ Machines choose a profile locally; no machine needs registering by name.
 | --- | --- | --- |
 | `claude` | `~/.claude/skills` or `$CLAUDE_CONFIG_DIR/skills` | `claudeAgent` |
 | `codex` | `~/.agents/skills` | `codex` |
+| `capy` (custom) | `~/.capy/drive/user-dan-myles/skills`, macOS only | none |
 
 T3 Code uses the Claude and Codex adapters. T3 provider instances with custom homes need their own pickup check.
 
-Capy has no documented user-level skills folder, so it isn't declared. Its docs only cover repository `.agents/skills` and `.claude/skills`, Drive, and plugins.
+Capy has no user-level skills folder, so the `capy` custom agent writes into Dan's personal Capy Drive, which the Capy desktop app syncs to every Capy thread, cloud or device. It only applies on a Mac running the Capy desktop app; Linux has no path, so it's skipped there. `ketchup` and `unslop` skip it because they already live in the GameStock org Drive. MCP servers aren't declared for it; Capy connects those itself. Invoke Cooper there with `$cooper <task>`.
 
 ## Personal skills and services
 
