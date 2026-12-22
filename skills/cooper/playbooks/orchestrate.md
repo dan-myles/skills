@@ -24,7 +24,7 @@ The worker sees nothing else, so include:
 
 ## Steps
 
-1. **Frame.** Write a countable done condition, the units, and their dependency order. A contested split goes through `cooper-architect` first. A call that's the user's is a **Checkpoint**: grill it before anything launches. Show the plan per `references/visuals.md` and keep going.
+1. **Frame.** Write a countable done condition, the units, and their dependency order. A unit is a whole feature or fix in one PR, never a layer or slice of one. A contested split goes through `cooper-architect` first. A call that's the user's is a **Checkpoint**: grill it before anything launches. Show the plan per `references/visuals.md` and keep going.
 2. **Start with one unit** and take it to a verified, merge-ready PR before fanning out.
 3. **Fan out** up to the cap, refilling as workers report.
 4. **On every report:** check the PR with `gh pr view` and `gh pr checks`, then start its verifier at the current head. Send back work that drifted past scope; park the rest as follow-ups. A departure from the user's decisions holds the unit as a **Checkpoint** with your pick.
