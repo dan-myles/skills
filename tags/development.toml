@@ -22,9 +22,6 @@ source = "skills/cooper-improve"
 [skills.cooper-models]
 source = "skills/cooper-models"
 
-[skills.cooper-no-comments]
-source = "skills/cooper-no-comments"
-
 [skills.cooper-principle-attack-the-premise]
 source = "skills/cooper-principle-attack-the-premise"
 

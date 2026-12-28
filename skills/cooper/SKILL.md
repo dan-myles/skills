@@ -35,7 +35,6 @@ The playbook decides the order of work. The repo decides the commands.
 - `cooper-blast-radius`: what a change breaks outside its diff, with its safety fact proven by running code.
 - `cooper-grill`: settles the user's calls before a schema, infrastructure, or other change that's theirs. Cooper decides everything smaller.
 - `cooper-adversarial-review`: adversaries on two model families try to break a contested change; only run-proven findings survive.
-- `cooper-no-comments`: Comment Sicko strips the diff's comments, and the code they covered for gets fixed.
 
 Helpers live at `../<helper>/SKILL.md`, are manual-only, and never load on their own. When a step names one, read and follow it. If one is missing, do the step directly and note the gap.
 
@@ -51,7 +50,7 @@ To drive the app, follow the repo's verify skill (`verify`, `verify-*`, or older
 - **Check where users look.** Compiling and green unit tests aren't proof. A check on the wrong surface, or an unclear one, hasn't passed; report it that way. (`prove-it-works`)
 - **Back every claim** with a run, a `file:line`, or a "guess" label.
 - **Be honest.** Say when the premise looks wrong or an idea isn't worth its cost. No is an acceptable answer.
-- **Comments say why**, only what the code can't show. In scripts and tests, the assertion or log message says what's checked. `cooper-no-comments` enforces it at Review.
+- **Comments say why.** Make the code explain what it does. In scripts and tests, let the log or assertion say what you checked. Enforce constraints with types, checks, or tests where practical. Keep the shortest useful reason the code can’t show. Preserve required docs and license notices. Fix the cause of a lint or type error; if suppression is unavoidable, narrow it and explain why.
 
 ## Principles
 
@@ -115,7 +114,7 @@ Default to deciding. If the request, issue, or code answers a question, don't as
 
 ## Subagents
 
-You write all the code in this thread; no subagent builds. Subagents run only where a step declares one (a second model's design, review, or verdict) and for noisy work like wide searches and big traces (`guard-the-context-window`). A step that names a model gets exactly that model; every other subagent runs on this thread's own model and effort, never an override. Briefs and output follow [launch mechanics](references/delegation.md); summarize output in your own words. Before Review, read your own diff cold.
+You write all the code in this thread; no subagent builds. Subagents run only where a step declares one (a second model's design, review, or verdict) and for noisy work like wide searches and big traces (`guard-the-context-window`). A step that names a model gets exactly that model; every other subagent runs on this thread's own model and effort, never an override. Briefs and output follow [launch mechanics](references/delegation.md); summarize output in your own words. Before Review, read your own diff cold. For each new or changed comment, ask what the next engineer would get wrong without it. Cut needless narration.
 
 ## Long-running commands
 
@@ -129,9 +128,8 @@ On every diff, run the **decision check**: test each choice the request, task, o
 
 Then, in this order:
 
-1. **`cooper-no-comments`** when the diff adds or changes comments or lint and type suppressions.
-2. **`cooper-blast-radius`** when the change reaches past its diff at any size: shared code, a data shape (API response, DB column, wire format, config key), a dependency bump, or a deletion. Fix a false or unproven safety fact first. Put the fact in the PR body and keep its **Before merging** test when worth it. Skip it when Bug already ran it and the fix kept that shape; a contained diff marks it `skip: <why>`.
-3. **`cooper-adversarial-review`** when the change is contested: `cooper-architect`'s judge picked a different base than you, two reasonable designs were close, or someone disputes the approach. Take its intent from the user-approved design, if any. Fix each verified finding in its own commit, keeping its repro as the regression test where it fits, and give the dropped counts in the reply.
+1. **`cooper-blast-radius`** when the change reaches past its diff at any size: shared code, a data shape (API response, DB column, wire format, config key), a dependency bump, or a deletion. Fix a false or unproven safety fact first. Put the fact in the PR body and keep its **Before merging** test when worth it. Skip it when Bug already ran it and the fix kept that shape; a contained diff marks it `skip: <why>`.
+2. **`cooper-adversarial-review`** when the change is contested: `cooper-architect`'s judge picked a different base than you, two reasonable designs were close, or someone disputes the approach. Take its intent from the user-approved design, if any. Fix each verified finding in its own commit, keeping its repro as the regression test where it fits, and give the dropped counts in the reply.
 
 No other reviewer agent reads the diff.
 

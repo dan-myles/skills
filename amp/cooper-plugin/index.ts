@@ -10,7 +10,6 @@ const UNLISTED = [
 	'cooper-blast-radius',
 	'cooper-grill',
 	'cooper-how',
-	'cooper-no-comments',
 	'cooper-sharpen',
 	'cooper-verify',
 	'cooper-why',

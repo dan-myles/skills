@@ -22,7 +22,7 @@ Work in the authoring checkout, found from its instructions. Never edit the copi
 
 Run `rg -n 'reasoning_mode|anthropic/|openai/|claude-|gpt-' skills/ amp/ README.md PARKING_LOT.md` and follow every caller, launch example, and active doc summary for an affected role. Read each match in context so historical notes, models cited as evidence, and unrelated roles stay put. Dated validation reports never change.
 
-Tabulate every launch site: role, file and step, exact `model_id` and `reasoning_mode`, and authoritative or example. The Amp copy under `amp/` declares the same roles in its own format. Include architect designers and judge, adversarial review, the per-PR verifier, comment review, Improve eval, and Orchestrate workers and verifiers. Steps that run on the thread's own model (the `cooper-how` explainer, wide searches, Diagnose's capture, verify's source readers) have no declaration; leave them without one.
+Tabulate every launch site: role, file and step, exact `model_id` and `reasoning_mode`, and authoritative or example. The Amp copy under `amp/` declares the same roles in its own format. Include architect designers and judge, adversarial review, the per-PR verifier, Improve eval, and Orchestrate workers and verifiers. Steps that run on the thread's own model (the `cooper-how` explainer, wide searches, Diagnose's capture, verify's source readers) have no declaration; leave them without one.
 
 ## Check and recommend
 
