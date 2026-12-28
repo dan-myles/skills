@@ -131,7 +131,7 @@ Name the decision, gather references, build throwaway variants in `/tmp` behind 
 - A fix reruns the playbook's final check before it's pushed, and that proof is posted as a PR comment.
 - Waits for Capy's PR wakes, not polling. Stops at merge-ready. Never merges.
 
-At merge-ready, a **verifier** on GPT-6.3 Astra, a different model family from the author, checks out each PR's head, reruns the checks and the proof, and returns pass or fail for that SHA.
+At merge-ready, a **verifier** (Claude Opus 5.6 High for GPT authors, GPT-6.3 Astra Extra high for Claude authors) checks out each PR's head, reruns the checks and the proof, and returns pass or fail for that SHA.
 
 </details>
 
@@ -149,7 +149,7 @@ Answer **Send it** to take Cooper's pick.
 
 ### Review
 
-Every diff gets a **decision check** against what you've already decided. Cooper checks comments while writing and rereading the diff, without a separate reviewer. `cooper-blast-radius` proves what the change can't break outside its diff, by running code. A **contested** change (the architect judge and Cooper disagreed, two designs were close, or someone disputes the approach) also gets `cooper-adversarial-review`: adversaries on Opus and GPT try to break it, and only findings a run proves survive. Otherwise no agent reads the diff for opinions; the final verification runs it instead.
+Every diff gets a **decision check** against what you've already decided. Cooper checks comments while writing and rereading the diff, without a separate reviewer. `cooper-blast-radius` proves what the change can't break outside its diff, by running code. A contested change or a change to payments, permissions, migrations, or concurrent writes also gets `cooper-adversarial-review`: adversaries on Opus and GPT try to break it, and only findings a run proves survive. Otherwise no agent reads the diff for opinions; the final verification runs it instead.
 
 ### What it feels like
 
@@ -176,7 +176,7 @@ cooper:  [plan: Feature → learn → design → build → review → verify →
 | `$cooper-adversarial-review` | Adversaries on two model families try to break a change; only run-proven findings survive. |
 | `$cooper-verify` | Writes a repo's own `verify` skill so Cooper can drive the real app. |
 | `$cooper-sharpen <prompt>` | Rewrites a prompt to ask for a deeper task, not a bigger one. |
-| `$cooper-models` | Shows a Role / Model / Effort table with readable model names, then recommendations. Only edits settings on explicit request. |
+| `$cooper-models` | Shows a Capy Job / Old / New table with readable model names, then recommendations. Only edits settings on explicit request. |
 | `$cooper-improve` | Cooper learns from a session that went sideways and fixes his own skills. |
 | `cooper-principle-*` | 24 short engineering principles Cooper reads when a step needs one. |
 
