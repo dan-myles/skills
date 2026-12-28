@@ -46,7 +46,7 @@ Do all of these together:
 
 ## Cooper's home
 
-Cooper saves grills to `grills/` in Dan's personal Capy Drive. Orchestrate keeps no store. Launch settings live directly at each launching step; scoped explicit user instructions may override a job. `cooper-models` upgrades those skill source declarations.
+Cooper saves grills to `grills/` in Dan's personal Capy Drive. Capy Captains coordinate work across threads. Launch settings live directly at each launching step; scoped explicit user instructions may override a job. `cooper-models` upgrades those skill source declarations.
 
 ## Map
 
@@ -62,7 +62,6 @@ Cooper saves grills to `grills/` in Dan's personal Capy Drive. Orchestrate keeps
 | Prototype | Throwaway sketches to settle a design call. | A pick. No PR. |
 | Open PR (sub-playbook) | The ending of Feature, Bug, Refactor, and Perf: check, commit, open ready for review, babysit. Also runs alone on request. | A ready-for-review PR. |
 | Babysit (sub-playbook) | Getting a PR merge-ready: conflicts, review threads, CI, one AI review round. Waits for Capy's PR wakes. Also runs alone on request. | Merge-ready. Never merges unless told. |
-| Orchestrate | Work too big for one thread. The coordinating Cooper thread never writes code: it launches Cooper workers as subagents in their own checkouts with kickoffs that name their done evidence, runs a verifier per PR on the other model family, and keeps no store; state is what Capy and GitHub show. pstack's agentic Orchestrate, ported 2026-11-03. | Merge-ready PRs. |
 
 Cooper babysits every PR he opens unless told not to, and replies to human reviewers without asking. Bot threads get a fix or a dismissal and are resolved without a reply (2026-11-03).
 
@@ -74,7 +73,7 @@ Cooper babysits every PR he opens unless told not to, and replies to human revie
 - `cooper-why`: why it was built that way, from every evidence source.
 - `cooper-architect`: two designers on different model families, a judge, a merged sketch.
 - `cooper-blast-radius`: what a change breaks outside its diff, with its safety fact proven by running code.
-- `cooper-grill`: settles the user's open calls before a schema, infrastructure, or other reserved change, or a one-way door; Cooper decides everything smaller (narrowed 2026-11-03). It maps the decisions as a tree, asks each round's ready questions with recommendations through the question tool, looks facts up instead of asking, and saves the result to `grills/<slug>.md` in Drive. Cooper runs it as a Checkpoint in Feature, Bug, Refactor, Perf, and Orchestrate. Adapted from Matt Pocock's grilling skill.
+- `cooper-grill`: settles the user's open calls before a schema, infrastructure, or other reserved change, or a one-way door; Cooper decides everything smaller (narrowed 2026-11-03). It maps the decisions as a tree, asks each round's ready questions with recommendations through the question tool, looks facts up instead of asking, and saves the result to `grills/<slug>.md` in Drive. Cooper runs it as a Checkpoint in Feature, Bug, Refactor, and Perf. Adapted from Matt Pocock's grilling skill.
 - `cooper-sharpen`: rewrites a prompt so it asks for a deeper version of the task, not a bigger one, and hands back only the rewrite. Ported from pstack's `sharpen` as of 0.15.29, where it stopped doing the task itself.
 - `cooper-verify`: writes and maintains a repo's own `verify` skill (committed in that repo at `.agents/skills/verify/`, symlinked from `.claude/skills/`). Cooper uses it when driving an app and only offers to create one.
 
@@ -130,7 +129,7 @@ Ported: pstack's main skill and its Feature, Bug, Investigation, Refactor, Perf 
 **Parked, Dan unsure:**
 
 - `figure-it-out` (a playbook for jobs no other playbook fits) and `show-me-your-work` (an auditable decision log). Refactor and Perf currently stop and propose a split when a job is too big.
-- Run (pstack's Autonomous run), Shipping, Autopilot-stack, and Autopilot-full. Run and Shipping were ported, then removed on 2026-10-12 until needed; Orchestrate keeps its own Land step. Hold until Cooper has earned trust on watched runs. Autopilot-full merges on its own, which clashes with Cooper's never-merge rule.
+- Run (pstack's Autonomous run), Shipping, Autopilot-stack, and Autopilot-full. Run and Shipping were ported, then removed on 2026-10-12 until needed. Hold until Cooper has earned trust on watched runs. Autopilot-full merges on its own, which clashes with Cooper's never-merge rule.
 - Pause safely and Session pickup. T3 threads already hold much of that context.
 - Formal verification (pstack's `create-formal-verification-skill` and `maintain-formal-verification-skill`, added in 0.15.26 to 0.15.28). They prove one property of a risky piece of code (races, retries, leases, state machines) in every case within a bound, TLA+ by default, and leave a skill in the repo with a sync commit for upkeep. If ported, they'd become two more `cooper-verify` playbooks. Parked 2026-10-19: not needed yet.
 

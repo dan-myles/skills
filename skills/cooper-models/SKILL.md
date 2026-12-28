@@ -18,7 +18,7 @@ Start the result with one `show_visual` using `app-table` (read `show-visual` fi
 
 The row illustrates formatting only. Derive every assignment fresh. Use catalog display names throughout the reply, including recommendations. Render `high` as **High**, `xhigh` as **Extra high**, and other efforts in plain English. Keep provider IDs, option keys, paths, and line numbers internal unless requested. If the catalog lacks a name, use the known product name or “Unconfirmed” and flag the gap.
 
-One row per explicitly assigned role. Group by workflow: Architect designers and judge, adversaries, PR verifier, Orchestrate worker and verifier, Improve Eval candidates and judge, and any other declared roles. Combine matching Capy and Amp assignments. Label platform-only roles such as the Amp lead. If they disagree, split the rows by platform. Omit inherited roles, examples, retired roles, and proposed replacements.
+One row per explicitly assigned role. Group by workflow: Architect designers and judge, adversaries, PR verifier, Improve Eval candidates and judge, and any other declared roles. Combine matching Capy and Amp assignments. Label platform-only roles such as the Amp lead. If they disagree, split the rows by platform. Omit inherited roles, examples, retired roles, and proposed replacements.
 
 ## 2. Give recommendations
 
@@ -30,7 +30,7 @@ For a change, name the role, current → proposed model and effort, evidence, an
 
 1. Read the `dan-myles/skills` authoring checkout and its `AGENTS.md`. Run `rg -n 'reasoning_mode|reasoningEffort|anthropic/|openai/|claude-|gpt-' skills/ amp/ README.md PARKING_LOT.md`. Follow [launch mechanics](../cooper/references/delegation.md), callers, Amp plugin mappings, and examples. Record file, step, exact model ID and effort internally. Actual launch declarations outrank examples and historical notes. If only installed skills are accessible, report that scope and don't infer Amp settings.
 2. Read `capy-docs` and its models and pricing page. Match exact IDs to display names and check efforts where documented. Distinguish unavailable from unverified. A catalog listing doesn't prove a live launch.
-3. Check for drift between platforms, examples, and launch sites. Verify that the PR verifier and at least one adversary differ in model family from the author, and Orchestrate verifiers differ from workers. Check Eval coverage against models used to lead Cooper. For inherited authors, explain which family would cause a mismatch rather than assuming one. Never silently substitute a model.
+3. Check for drift between platforms, examples, and launch sites. Verify that the PR verifier and at least one adversary differ in model family from the author. Check Eval coverage against models used to lead Cooper. For inherited authors, explain which family would cause a mismatch rather than assuming one. Never silently substitute a model.
 
 ## Only when asked to change settings
 

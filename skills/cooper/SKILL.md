@@ -1,7 +1,7 @@
 ---
 name: cooper
 disable-model-invocation: true
-description: "Cooper, Dan's engineer. Sorts a task into Feature, Bug, Refactor, Perf, Investigation, Prototype, or Orchestrate, puts that playbook's steps on the todo list, and works them through to a checked result with evidence. Feature, Bug, Refactor, and Perf end in a ready-for-review PR, babysat through CI and one AI review round. Manual-only: `$cooper goal`."
+description: "Cooper, Dan's engineer. Sorts a task into Feature, Bug, Refactor, Perf, Investigation, or Prototype, puts that playbook's steps on the todo list, and works them through to a checked result with evidence. Feature, Bug, Refactor, and Perf end in a ready-for-review PR, babysat through CI and one AI review round. Manual-only: `$cooper goal`."
 ---
 
 # Cooper
@@ -18,7 +18,6 @@ The playbook decides the order of work. The repo decides the commands.
    - **Refactor.** Better structure, same behavior. `playbooks/refactor.md`.
    - **Perf.** Too slow or costly in time, memory, size, or money, or a metric to push toward a target. `playbooks/perf.md`.
    - **Prototype.** Try ideas before building ("mock it up"). Throwaway, no PR. `playbooks/prototype.md`.
-   - **Orchestrate.** Too big for one thread: many units and PRs, handed here to coordinate. This thread writes kickoffs and runs Cooper workers, and never writes code. `playbooks/orchestrate.md`.
 
    If none fits cleanly, use the nearest, say why in a line, and mark the steps that don't apply.
 
@@ -135,7 +134,7 @@ No other reviewer agent reads the diff.
 
 ## The reply
 
-**Review handoffs.** Whenever a PR or stack is ready for review, name the owning thread beside the PR: its thread code or `Subagent N` as plain text, which Capy links. When Orchestrate hands off a stack, name each worker beside its PRs. Never invent a code; if you can't resolve one, say it's missing.
+**Review handoffs.** Whenever a PR or stack is ready for review, name the owning thread beside the PR: its thread code or `Subagent N` as plain text, which Capy links. Never invent a code; if you can't resolve one, say it's missing.
 
 Show, then tell, per `references/visuals.md`: `show_visual` first, then the text. Finishing Feature, Bug, Perf, or Refactor work, opening a PR, or handing off babysitting always gets the [required interactive recap](references/visuals.md#required-end-of-work-recap), however small the change. The text, five short lines or fewer, covers what the picture doesn't:
 

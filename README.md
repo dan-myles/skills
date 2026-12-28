@@ -40,7 +40,6 @@ flowchart TD
 | **Perf** | Too slow or too heavy | Measure it | Same harness, baseline vs final | Merge-ready PR |
 | **Investigation** | You want an answer, not a change | Read the code and its history | Run what each claim rests on | An answer page |
 | **Prototype** | You want to see options first | Name the decision | Look at each variant as you would | Your pick |
-| **Orchestrate** | Work too big for one thread | Countable done condition | A verifier per PR, other model family | Merge-ready PRs |
 
 Click a playbook for its steps.
 
@@ -136,12 +135,7 @@ At merge-ready, a **verifier** on GPT-6.3 Astra, a different model family from t
 
 </details>
 
-<details>
-<summary><b>Orchestrate</b>: a whole program</summary>
-
-The Cooper thread coordinates and never writes code. It frames a countable done condition, takes one unit all the way through first, then runs up to four Cooper workers as subagents with their own checkouts. Each kickoff names the evidence that proves the unit done and tells the worker where to report. A verifier on the other model family checks each PR at its current head. No store: the picture is whatever Capy and GitHub show right now, the way pstack's Orchestrate works.
-
-</details>
+Capy Captains coordinate work across threads. Each Cooper thread handles its own task and verifies its own PR.
 
 ### Checkpoints
 

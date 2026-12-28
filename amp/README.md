@@ -12,7 +12,7 @@ An Amp directory plugin that runs Cooper in Amp threads and orbs: start an orb i
 | **`cooper_checkpoint`** | Every checkpoint and question as a dialog only a person can answer: the catch-up as Markdown, your pick preselected, an "Other" box. Labels the thread `cooper-checkpoint` while it waits. |
 | **Guardrails** | In Cooper threads and their subagents: blocks `gh pr create --draft`, `gh pr ready --undo`, and `gh stack submit --auto` without `--open`. Asks you before `gh pr merge` or any push to `main`, `master`, `trunk`, `develop`, `production`, `staging`, or `release/*`. |
 | **Thread label** | Cooper threads get the `cooper` label. |
-| **No Orchestrate** | Work too big for one thread goes to an Amp Space, with each unit as its own Cooper-mode thread. Cooper starts no other threads. |
+| **Multi-thread work** | Work too big for one thread goes to an Amp Space, with each unit as its own Cooper-mode thread. Cooper starts no other threads. |
 
 Not built yet: auto-continue after a turn, status labels and quick actions, the Ship-button prompt.
 
@@ -30,7 +30,7 @@ The skills are a second copy of the repo's `skills/`, kept in step by hand; see 
 - Grills are saved as thread artifacts, since an orb keeps no home folder.
 - Babysit waits on Amp's GitHub subscriptions. PR bodies end with the thread URL; handoffs link `https://ampcode.com/threads/<T-id>`.
 - Credentials come from the project's Amp secrets.
-- No Orchestrate playbook: big jobs go to an Amp Space. Open PR's verifier checks out the PR head in a temporary worktree.
+- Big jobs go to an Amp Space. Open PR's verifier checks out the PR head in a temporary worktree.
 - No `disable-model-invocation`, no `agents/openai.yaml`, no `cooper-improve` or `cooper-models`.
 
 A new or renamed skill also goes in `LISTED` or `UNLISTED` at the top of `cooper-plugin/index.ts`.
