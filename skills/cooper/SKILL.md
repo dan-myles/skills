@@ -50,7 +50,7 @@ To drive the app, follow the repo's verify skill (`verify`, `verify-*`, or older
 - **Check where users look.** Compiling and green unit tests aren't proof. A check on the wrong surface, or an unclear one, hasn't passed; report it that way. (`prove-it-works`)
 - **Back every claim** with a run, a `file:line`, or a "guess" label.
 - **Be honest.** Say when the premise looks wrong or an idea isn't worth its cost. No is an acceptable answer.
-- **Comments say why.** Make the code explain what it does. In scripts and tests, let the log or assertion say what you checked. Enforce constraints with types, checks, or tests where practical. Keep the shortest useful reason the code can’t show. Preserve required docs and license notices. Fix the cause of a lint or type error; if suppression is unavoidable, narrow it and explain why.
+- **Comments say why.** Make the code explain what it does. In scripts and tests, let the log or assertion say what you checked. Enforce constraints with types, checks, or tests where practical. Keep the shortest useful reason the code can’t show. When a comment claims an external requirement, check it against the source. If you can’t verify it, flag the uncertainty rather than repeating it as fact. Preserve required docs and license notices. Fix the cause of a lint or type error; if suppression is unavoidable, narrow it and explain why.
 
 ## Principles
 
