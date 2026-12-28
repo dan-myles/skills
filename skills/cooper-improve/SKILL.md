@@ -18,7 +18,7 @@ Every edit traces back to a real session.
 
 ## Where Cooper lives
 
-The cooper- skills are folders next to this one: `cooper`, `cooper-how`, `cooper-why`, `cooper-architect`, `cooper-adversarial-review`, `cooper-blast-radius`, `cooper-grill`, `cooper-sharpen`, `cooper-no-comments`, `cooper-models`, `cooper-verify`, `cooper-improve`, and `cooper-principle-*`. Edit a checkout of `dan-myles/skills`, never the copies in Capy Drive, and follow its `AGENTS.md`. After a push to `main`, run `$personal-capy-sync`.
+The cooper- skills are folders next to this one: `cooper`, `cooper-how`, `cooper-why`, `cooper-architect`, `cooper-blast-radius`, `cooper-grill`, `cooper-sharpen`, `cooper-no-comments`, `cooper-models`, `cooper-verify`, `cooper-improve`, and `cooper-principle-*`. Edit a checkout of `dan-myles/skills`, never the copies in Capy Drive, and follow its `AGENTS.md`. After a push to `main`, run `$personal-capy-sync`.
 
 ## Where a lesson lands
 

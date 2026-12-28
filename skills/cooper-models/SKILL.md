@@ -22,13 +22,13 @@ Work in the authoring checkout, found from its instructions. Never edit the copi
 
 Run `rg -n 'reasoning_mode|anthropic/|openai/|claude-|gpt-' skills/ amp/ README.md PARKING_LOT.md` and follow every caller, launch example, and active doc summary for an affected role. Read each match in context so historical notes, models cited as evidence, and unrelated roles stay put. Dated validation reports never change.
 
-Tabulate every launch site: role, file and step, exact `model_id` and `reasoning_mode`, and authoritative or example. The Amp copy under `amp/` declares the same roles in its own format. Include architect designers and judge, adversarial review, the per-PR verifier, comment review, Improve eval, and Orchestrate workers and verifiers. Steps that run on the thread's own model (the `cooper-how` explainer, wide searches, Diagnose's capture, verify's source readers) have no declaration; leave them without one.
+Tabulate every launch site: role, file and step, exact `model_id` and `reasoning_mode`, and authoritative or example. The Amp copy under `amp/` declares the same roles in its own format. Include architect designers and judge, the per-PR verifier, comment review, Improve eval, and Orchestrate workers and verifiers. Steps that run on the thread's own model (the `cooper-how` explainer, wide searches, Diagnose's capture, verify's source readers) have no declaration; leave them without one.
 
 ## Check and recommend
 
 Check each `model_id` and its efforts against the `capy-docs` models page. Don't start test subagents to inventory.
 
-Flag unavailable models or settings, declaration/example drift, lost Claude/GPT diversity, and verifiers on their workers' family. The per-PR verifier and one adversary must differ from Cooper's family, and eval candidates must cover the models Cooper runs. A same-family override doesn't satisfy a second-family gate. Keep job scope, approval rules, panel counts, ordering, and read-only restrictions unless the user changes them.
+Flag unavailable models or settings, declaration/example drift, lost Claude/GPT diversity, and verifiers on their workers' family. The per-PR verifier must differ from Cooper's family, and eval candidates must cover the models Cooper runs. A same-family override doesn't satisfy a second-family gate. Keep job scope, approval rules, panel counts, ordering, and read-only restrictions unless the user changes them.
 
 Each recommendation gives role and file, before and after, evidence, the quality, latency, and cost tradeoff, and uncertainty. Back upgrades with official provider docs or session evidence, not availability or a version number. Keep current choices without that evidence. No silent fallback.
 
