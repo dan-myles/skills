@@ -5,6 +5,7 @@ import type { PluginAPI, ThreadID } from '@ampcode/plugin'
 const LISTED = ['cooper']
 
 const UNLISTED = [
+	'cooper-adversarial-review',
 	'cooper-architect',
 	'cooper-blast-radius',
 	'cooper-grill',

@@ -155,7 +155,7 @@ Answer **Send it** to take Cooper's pick.
 
 ### Review
 
-Every diff gets a **decision check** against what you've already decided. `cooper-no-comments` strips the comments a diff adds and fixes the code they were excusing. `cooper-blast-radius` proves what the change can't break outside its diff, by running code. The final verifier runs the change and checks the evidence.
+Every diff gets a **decision check** against what you've already decided. `cooper-no-comments` strips the comments a diff adds and fixes the code they were excusing. `cooper-blast-radius` proves what the change can't break outside its diff, by running code. A **contested** change (the architect judge and Cooper disagreed, two designs were close, or someone disputes the approach) also gets `cooper-adversarial-review`: adversaries on Opus and GPT try to break it, and only findings a run proves survive. Otherwise no agent reads the diff for opinions; the final verification runs it instead.
 
 ### What it feels like
 
@@ -179,6 +179,7 @@ cooper:  [plan: Feature → learn → design → build → review → verify →
 | `$cooper-how`, `$cooper-why` | How code works, and why it ended up that way, as interactive pages. |
 | `$cooper-architect` | Two designers on two model families, a judge, one merged design. |
 | `$cooper-blast-radius` | What a change breaks outside its diff, proven by running code. |
+| `$cooper-adversarial-review` | Adversaries on two model families try to break a change; only run-proven findings survive. |
 | `$cooper-no-comments` | Comment Sicko strips the diff's comments; the code they excused gets fixed. |
 | `$cooper-verify` | Writes a repo's own `verify` skill so Cooper can drive the real app. |
 | `$cooper-sharpen <prompt>` | Rewrites a prompt to ask for a deeper task, not a bigger one. |

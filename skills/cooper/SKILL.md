@@ -34,6 +34,7 @@ The playbook decides the order of work. The repo decides the commands.
 - `cooper-architect`: a type sketch before code; a two-family panel for a large, contested, schema, or API design.
 - `cooper-blast-radius`: what a change breaks outside its diff, with its safety fact proven by running code.
 - `cooper-grill`: settles the user's calls before a schema, infrastructure, or other change that's theirs. Cooper decides everything smaller.
+- `cooper-adversarial-review`: adversaries on two model families try to break a contested change; only run-proven findings survive.
 - `cooper-no-comments`: Comment Sicko strips the diff's comments, and the code they covered for gets fixed.
 
 Helpers live at `../<helper>/SKILL.md`, are manual-only, and never load on their own. When a step names one, read and follow it. If one is missing, do the step directly and note the gap.
@@ -130,8 +131,9 @@ Then, in this order:
 
 1. **`cooper-no-comments`** when the diff adds or changes comments or lint and type suppressions.
 2. **`cooper-blast-radius`** when the change reaches past its diff at any size: shared code, a data shape (API response, DB column, wire format, config key), a dependency bump, or a deletion. Fix a false or unproven safety fact first. Put the fact in the PR body and keep its **Before merging** test when worth it. Skip it when Bug already ran it and the fix kept that shape; a contained diff marks it `skip: <why>`.
+3. **`cooper-adversarial-review`** when the change is contested: `cooper-architect`'s judge picked a different base than you, two reasonable designs were close, or someone disputes the approach. Take its intent from the user-approved design, if any. Fix each verified finding in its own commit, keeping its repro as the regression test where it fits, and give the dropped counts in the reply.
 
-Comment Sicko is the only reviewer agent in this step.
+No other reviewer agent reads the diff.
 
 ## The reply
 
