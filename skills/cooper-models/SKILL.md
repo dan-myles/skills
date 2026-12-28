@@ -1,43 +1,41 @@
 ---
 name: cooper-models
 disable-model-invocation: true
-description: "Review and upgrade models and effort settings hardcoded in this loadout's skill source. Inventory actual launch sites, check that Capy offers each model, propose scoped upgrades, and edit approved declarations and examples together. Manual-only: `$cooper-models`."
+description: "Show Cooper's current roles, model names, and effort settings in a table, then recommend what to keep or change. Read-only unless explicitly asked to edit. Manual-only: `$cooper-models`."
 ---
 
-# Models
+# Cooper models
 
-Maintain the model choices written in the skills. This is an authoring tool, not a runtime resolver. Leave home/repo model YAML files untouched, and never add a model registry, YAML file, or override layer. Launch mechanics live in [Cooper](../cooper/references/delegation.md).
+`$cooper-models` is a read-only report. Run it immediately without asking which roles to check. Return the table, then recommendations, then stop. Don't launch agents, change files, or ask for upgrade approval on a report.
 
-## Use
+## 1. Show current assignments
 
-- `$cooper-models`: inventory, validate availability, and recommend without editing.
-- `$cooper-models <change>`: make an explicit source change, such as "put the per-PR verifier on <model> high".
-- Recommendations from `$cooper-improve models` are evidence, not approval.
+Start the result with one `show_visual` using `app-table` (read `show-visual` first). If unavailable, use a Markdown table. Use exactly these columns:
 
-Set the scope before editing. A request limited to one project or job is a brief override, not a shared-default change: record it in the current job brief and honor it without asking again. Model edits don't change running threads, install skills, or sync a machine.
+| Role | Model | Effort |
+| --- | --- | --- |
+| Architect · Designer A | Claude Fable 5.2 | Extra high |
 
-## Inventory
+The row illustrates formatting only. Derive every assignment fresh. Use catalog display names throughout the reply, including recommendations. Render `high` as **High**, `xhigh` as **Extra high**, and other efforts in plain English. Keep provider IDs, option keys, paths, and line numbers internal unless requested. If the catalog lacks a name, use the known product name or “Unconfirmed” and flag the gap.
 
-Work in the authoring checkout, found from its instructions. Never edit the copies in Capy Drive.
+One row per explicitly assigned role. Group by workflow: Architect designers and judge, adversaries, PR verifier, Orchestrate worker and verifier, Improve Eval candidates and judge, and any other declared roles. Combine matching Capy and Amp assignments. Label platform-only roles such as the Amp lead. If they disagree, split the rows by platform. Omit inherited roles, examples, retired roles, and proposed replacements.
 
-Run `rg -n 'reasoning_mode|anthropic/|openai/|claude-|gpt-' skills/ amp/ README.md PARKING_LOT.md` and follow every caller, launch example, and active doc summary for an affected role. Read each match in context so historical notes, models cited as evidence, and unrelated roles stay put. Dated validation reports never change.
+## 2. Give recommendations
 
-Tabulate every launch site: role, file and step, exact `model_id` and `reasoning_mode`, and authoritative or example. The Amp copy under `amp/` declares the same roles in its own format. Include architect designers and judge, adversarial review, the per-PR verifier, Improve eval, and Orchestrate workers and verifiers. Steps that run on the thread's own model (the `cooper-how` explainer, wide searches, Diagnose's capture, verify's source readers) have no declaration; leave them without one.
+Follow the table with **Recommendations**. Lead with the most useful action. Use short, ranked bullets. If nothing warrants a change, say **Keep current assignments** and why. Don't repeat the table, add a second recap, or end with a question.
 
-## Check and recommend
+For a change, name the role, current → proposed model and effort, evidence, and likely quality, latency, and cost tradeoffs. Say what's unmeasured. Recommend an upgrade only with official provider evidence or relevant session results, never just because a model is newer or available. When evidence is thin, name the comparison that would settle it instead. Report concrete configuration gaps even when no upgrade is warranted.
 
-Check each `model_id` and its efforts against the `capy-docs` models page. Don't start test subagents to inventory.
+## How to build the report
 
-Flag unavailable models or settings, declaration/example drift, lost Claude/GPT diversity, and verifiers on their workers' family. The per-PR verifier and one adversary must differ from Cooper's family, and eval candidates must cover the models Cooper runs. A same-family override doesn't satisfy a second-family gate. Keep job scope, approval rules, panel counts, ordering, and read-only restrictions unless the user changes them.
+1. Read the `dan-myles/skills` authoring checkout and its `AGENTS.md`. Run `rg -n 'reasoning_mode|reasoningEffort|anthropic/|openai/|claude-|gpt-' skills/ amp/ README.md PARKING_LOT.md`. Follow [launch mechanics](../cooper/references/delegation.md), callers, Amp plugin mappings, and examples. Record file, step, exact model ID and effort internally. Actual launch declarations outrank examples and historical notes. If only installed skills are accessible, report that scope and don't infer Amp settings.
+2. Read `capy-docs` and its models and pricing page. Match exact IDs to display names and check efforts where documented. Distinguish unavailable from unverified. A catalog listing doesn't prove a live launch.
+3. Check for drift between platforms, examples, and launch sites. Verify that the PR verifier and at least one adversary differ in model family from the author, and Orchestrate verifiers differ from workers. Check Eval coverage against models used to lead Cooper. For inherited authors, explain which family would cause a mismatch rather than assuming one. Never silently substitute a model.
 
-Each recommendation gives role and file, before and after, evidence, the quality, latency, and cost tradeoff, and uncertainty. Back upgrades with official provider docs or session evidence, not availability or a version number. Keep current choices without that evidence. No silent fallback.
+## Only when asked to change settings
 
-## Apply a scoped change
+`$cooper-models <change>` can edit explicitly requested assignments. A recommendation, including one from `$cooper-improve models`, is not approval. If the intended change is incomplete, show the concrete options and ask with `request_decision`. A project or job override belongs only in that brief.
 
-A fully specified user change is approved. Otherwise show the concrete edits and ask with `request_decision` per [Cooper](../cooper/SKILL.md), your pick recommended. Never apply a model or effort the user hasn't picked.
+Edit the affected launch steps, examples, and active summaries together in the authoring checkout. Never edit Drive directly, change model YAML, add a registry, or globally replace model names. Preserve unrelated roles, inherited settings, approval rules, panel counts, order, read-only boundaries, and dated reports.
 
-Edit every use of the affected role together: launch steps, examples, and active doc summaries. Use scoped edits, never a global model-name replace, and keep other roles' deliberate settings.
-
-After editing, re-inventory, check each `model_id` against the `capy-docs` models page, check relative references and skill/UI metadata, run the repo's validation and diff checks, and exercise launch-selection or upgrade flows in an isolated fixture when warranted. A structural check doesn't prove a live launch; report unavailable validation. Commit or push only under the repo's workflow and the user's authorization. After a push to `main`, `$personal-capy-sync` updates Capy Drive.
-
-**Reply:** affected roles and source paths, old and new model and options, evidence and checks, remaining unavailable choices, and commit or branch when authorized. Show the source map and before/after table per [visuals](../cooper/references/visuals.md).
+Repeat the inventory and catalog checks. Validate skill metadata, references, and diffs; test changed launch logic in an isolated fixture when warranted. Commit or push only with authorization. After a push to `main`, run `$personal-capy-sync`. Show the updated table and recommendations, then briefly report what changed, checks, limitations, and publication status.

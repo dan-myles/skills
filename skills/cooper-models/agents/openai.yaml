@@ -1,7 +1,7 @@
 interface:
   display_name: "cooper-models"
-  short_description: "Upgrade models hardcoded in skill source"
-  default_prompt: "Use $cooper-models to inventory hardcoded skill launch models, check that Capy offers each model, and apply only approved source upgrades across the affected skills."
+  short_description: "Show Cooper’s model table and recommendations"
+  default_prompt: "Use $cooper-models to show current roles, model names, and effort in a table, then give recommendations. Don't change any settings."
 
 policy:
   allow_implicit_invocation: false

@@ -182,7 +182,7 @@ cooper:  [plan: Feature → learn → design → build → review → verify →
 | `$cooper-adversarial-review` | Adversaries on two model families try to break a change; only run-proven findings survive. |
 | `$cooper-verify` | Writes a repo's own `verify` skill so Cooper can drive the real app. |
 | `$cooper-sharpen <prompt>` | Rewrites a prompt to ask for a deeper task, not a bigger one. |
-| `$cooper-models` | Reviews and upgrades the model declared at each launch step. |
+| `$cooper-models` | Shows a Role / Model / Effort table with readable model names, then recommendations. Only edits settings on explicit request. |
 | `$cooper-improve` | Cooper learns from a session that went sideways and fixes his own skills. |
 | `cooper-principle-*` | 24 short engineering principles Cooper reads when a step needs one. |
 
